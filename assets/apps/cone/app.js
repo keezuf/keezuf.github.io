@@ -256,9 +256,7 @@
       );
 
       /* Выноска от торца вверх. */
-      /* Выноска — не короче наружного диаметра: не ниже верхней кромки большого торца. */
-      const extTop = Math.min(topBig, vertex.y - arcRadius) - 6;
-      extAngle.setAttribute("d", extension(vertex.x, vertex.y, vertex.x, extTop));
+      extAngle.setAttribute("d", extension(vertex.x, vertex.y, vertex.x, vertex.y - arcRadius - 6));
     } else {
       /* Угол от оси: дуга от оси до образующей, радиус — до середины конуса. */
       const arcRadius = radius / 1.2;
@@ -308,6 +306,12 @@
       arrow(screenX0 - alongSign * inset, bottomY, alongSign, 0),
       arrow(screenX1 + alongSign * inset, bottomY, -alongSign, 0),
     ].join("");
+    /* Короткая дуга — стрелкам тесно: ставим их снаружи, остриём внутрь. */
+    const arcChord = Math.hypot(arcEnd.x - arcStart.x, arcEnd.y - arcStart.y);
+    if (arcChord < arcArrow * 3) {
+      arcStartDir = { x: -arcStartDir.x, y: -arcStartDir.y };
+      arcEndDir = { x: -arcEndDir.x, y: -arcEndDir.y };
+    }
     const arcArrows = [
       arrow(arcStart.x, arcStart.y, arcStartDir.x, arcStartDir.y, arcArrow),
       arrow(arcEnd.x, arcEnd.y, arcEndDir.x, arcEndDir.y, arcArrow),
