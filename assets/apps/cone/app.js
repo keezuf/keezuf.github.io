@@ -98,7 +98,7 @@
   }
 
   /* Строит схему по размерам: важен только масштаб, пропорции и угол сохраняются. */
-  function renderCone(svg, big, small, length, accent) {
+  function renderCone(svg, big, small, length, accent, angleRef) {
     /* Геометрия рисуется крупно, а кадр в конце подгоняется под содержимое:
        поэтому схема занимает всю ширину карточки, а подписи остаются мелкими. */
     const scale = 260 / Math.max(big, length);
@@ -196,40 +196,99 @@
     labelLength.setAttribute("y", bottomY - 8);
     labelLength.setAttribute("text-anchor", "middle");
 
-    /* Дуга угла: центр — вершина конуса, поэтому дуга начинается на оси
-       и заканчивается на образующей. Радиус доводим до середины длины
-       конуса — дуга стоит в центре схемы. */
+    /* Дуга угла. «От оси» — между осью и образующей у середины схемы.
+       «От торца» — между торцом и образующей: у малого торца, с выноской,
+       проведённой от торца вверх, — в неё упирается вторая стрелка. */
     const tan = (big - small) / (2 * length);
     const halfAngle = Math.atan(tan);
     const apexDistance = heightSmall / tan;
     const radius = apexDistance + lengthPx / 2;
-    /* Дуга через те же точки, но на 20% криволинейнее — заметнее, что это дуга. */
-    const arcRadius = radius / 1.2;
     const apexX = screenX0 + (flip ? apexDistance : -apexDistance);
     const side = flip ? -1 : 1;
 
-    const arcStart = { x: apexX + side * radius, y: VIEW.axisY };
-    const arcEnd = {
-      x: apexX + side * radius * Math.cos(halfAngle),
-      y: VIEW.axisY - radius * Math.sin(halfAngle),
-    };
+    const extAngle = svg.querySelector('[data-el="ext-angle"]');
+    const labelAlpha = svg.querySelector('[data-el="label-alpha"]');
+    const anglePath = svg.querySelector('[data-el="angle"]');
 
-    svg
-      .querySelector('[data-el="angle"]')
-      .setAttribute(
+    let arcStart;
+    let arcEnd;
+    let arcMid;
+    let arcCenter;
+    let arcSweep;
+    let arcStartDir;
+    let arcEndDir;
+
+    if (angleRef === "face") {
+      /* Угол между торцом и образующей: дуга у верхнего угла малого торца. */
+      const vertex = { x: screenX0, y: topSmall };
+      const leg = Math.hypot(screenX1 - screenX0, topBig - topSmall) || 1;
+      const generatrix = { x: (screenX1 - screenX0) / leg, y: (topBig - topSmall) / leg };
+      const arcRadius = Math.min(lengthPx * 0.32, heightBig * 0.85);
+      const thetaStart = Math.PI / 2;
+      const thetaEnd = Math.atan2(-generatrix.y, generatrix.x);
+      const midAngle = (thetaStart + thetaEnd) / 2;
+      const step = thetaEnd > thetaStart ? 1 : -1;
+      const tangent = (theta) => ({ x: -Math.sin(theta), y: -Math.cos(theta) });
+
+      arcStart = {
+        x: vertex.x + arcRadius * Math.cos(thetaStart),
+        y: vertex.y - arcRadius * Math.sin(thetaStart),
+      };
+      arcEnd = {
+        x: vertex.x + arcRadius * Math.cos(thetaEnd),
+        y: vertex.y - arcRadius * Math.sin(thetaEnd),
+      };
+      arcMid = {
+        x: vertex.x + arcRadius * Math.cos(midAngle),
+        y: vertex.y - arcRadius * Math.sin(midAngle),
+      };
+      arcCenter = vertex;
+      arcSweep = step > 0 ? 0 : 1;
+      arcStartDir = { x: -step * tangent(thetaStart).x, y: -step * tangent(thetaStart).y };
+      arcEndDir = { x: step * tangent(thetaEnd).x, y: step * tangent(thetaEnd).y };
+
+      anglePath.setAttribute(
         "d",
         "M" + round(arcStart.x) + " " + round(arcStart.y) +
-          "A" + round(arcRadius) + " " + round(arcRadius) + " 0 0 " + (flip ? 1 : 0) + " " +
+          "A" + round(arcRadius) + " " + round(arcRadius) + " 0 0 " + arcSweep + " " +
           round(arcEnd.x) + " " + round(arcEnd.y)
       );
 
-    const labelAlpha = svg.querySelector('[data-el="label-alpha"]');
-    const arcMid = {
-      x: apexX + side * radius * Math.cos(halfAngle / 2),
-      y: VIEW.axisY - radius * Math.sin(halfAngle / 2),
-    };
-    labelAlpha.setAttribute("x", round(arcMid.x + side * 14));
-    labelAlpha.setAttribute("y", round(arcMid.y + 4));
+      /* Выноска от торца вверх. */
+      extAngle.setAttribute("d", extension(vertex.x, vertex.y, vertex.x, vertex.y - arcRadius - 6));
+    } else {
+      /* Угол от оси: дуга от оси до образующей, радиус — до середины конуса. */
+      const arcRadius = radius / 1.2;
+
+      arcStart = { x: apexX + side * radius, y: VIEW.axisY };
+      arcEnd = {
+        x: apexX + side * radius * Math.cos(halfAngle),
+        y: VIEW.axisY - radius * Math.sin(halfAngle),
+      };
+      arcMid = {
+        x: apexX + side * radius * Math.cos(halfAngle / 2),
+        y: VIEW.axisY - radius * Math.sin(halfAngle / 2),
+      };
+      arcCenter = { x: apexX, y: VIEW.axisY };
+      arcSweep = flip ? 1 : 0;
+      arcStartDir = { x: 0, y: 1 };
+      arcEndDir = { x: -side * Math.sin(halfAngle), y: -Math.cos(halfAngle) };
+
+      anglePath.setAttribute(
+        "d",
+        "M" + round(arcStart.x) + " " + round(arcStart.y) +
+          "A" + round(arcRadius) + " " + round(arcRadius) + " 0 0 " + arcSweep + " " +
+          round(arcEnd.x) + " " + round(arcEnd.y)
+      );
+
+      extAngle.setAttribute("d", "");
+    }
+
+    /* Подпись — снаружи дуги, по её радиусу. */
+    const radial = { x: arcMid.x - arcCenter.x, y: arcMid.y - arcCenter.y };
+    const radialLength = Math.hypot(radial.x, radial.y) || 1;
+    labelAlpha.setAttribute("x", round(arcMid.x + (radial.x / radialLength) * 14));
+    labelAlpha.setAttribute("y", round(arcMid.y + (radial.y / radialLength) * 14 + 4));
     labelAlpha.setAttribute("text-anchor", "middle");
 
     /* Стрелки: размерные и две на дуге угла — как в схеме шага. */
@@ -247,8 +306,8 @@
       arrow(screenX1 + alongSign * inset, bottomY, -alongSign, 0),
     ].join("");
     const arcArrows = [
-      arrow(arcStart.x, arcStart.y, 0, 1, arcArrow),
-      arrow(arcEnd.x, arcEnd.y, -side * Math.sin(halfAngle), -Math.cos(halfAngle), arcArrow),
+      arrow(arcStart.x, arcStart.y, arcStartDir.x, arcStartDir.y, arcArrow),
+      arrow(arcEnd.x, arcEnd.y, arcEndDir.x, arcEndDir.y, arcArrow),
     ].join("");
 
     svg.querySelector('[data-el="arrows-small"]').setAttribute("d", smallArrows);
@@ -294,7 +353,7 @@
     return document.querySelector('[data-cone="' + key + '"]').closest("[data-figure]");
   }
 
-  function drawCone(key, big, small, length, accent) {
+  function drawCone(key, big, small, length, accent, angleRef) {
     const figure = figureOf(key);
     if (!(big > 0 && small > 0 && length > 0 && big > small)) {
       figure.hidden = true;
@@ -302,7 +361,7 @@
     }
     /* Рисуем на видимой схеме: иначе getBBox() вернёт нули. */
     figure.hidden = false;
-    renderCone(document.querySelector('[data-cone="' + key + '"]'), big, small, length, accent);
+    renderCone(document.querySelector('[data-cone="' + key + '"]'), big, small, length, accent, angleRef);
   }
 
   function hideCone(key) {
@@ -491,7 +550,7 @@
     cardA.slope.textContent = formatNumber(taper * 50, 1) + " %";
     cardA.dms.textContent = formatDms(half);
 
-    drawCone("a", big.value, small.value, length.value, "angle");
+    drawCone("a", big.value, small.value, length.value, "angle", "axis");
   }
 
   /* --- Карточка «диаметр по углу» --- */
@@ -557,7 +616,8 @@
       knownIsBig ? known.value : other,
       knownIsBig ? other : known.value,
       length.value,
-      knownIsBig ? "small" : "big"
+      knownIsBig ? "small" : "big",
+      radioValue("b-angle-ref")
     );
   }
 
@@ -601,7 +661,7 @@
     cardC.dms.textContent = formatDms(angle.half);
     cardC.value.textContent = formatNumber(length, 2);
 
-    drawCone("c", big.value, small.value, length, "length");
+    drawCone("c", big.value, small.value, length, "length", radioValue("c-angle-ref"));
   }
 
   /* --- Связывание --- */
