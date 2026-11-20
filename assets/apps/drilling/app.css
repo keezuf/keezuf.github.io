@@ -55,7 +55,6 @@
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  color: var(--text);
   font-family: var(--font-mono);
   font-size: clamp(1.35rem, 4.5vw, 1.65rem);
   font-weight: 700;
@@ -134,7 +133,6 @@
 }
 
 .ctrl-value {
-  color: var(--text);
   font-family: var(--font-mono);
   font-size: 1.05rem;
   font-weight: 600;
