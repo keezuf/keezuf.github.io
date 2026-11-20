@@ -476,8 +476,9 @@
       return { empty: true };
     }
 
-    const step = kind === "full" ? given / 2 : given;
-    const half = reference === "face" ? 90 - step : step;
+    /* «Общий» — это всегда полный угол между образующими, отсчёт на него не влияет.
+       «На сторону» — угол между осью и образующей, его отсчёт как раз и задаёт. */
+    const half = kind === "full" ? given / 2 : reference === "face" ? 90 - given : given;
     return half > 0 ? { half } : { empty: true };
   }
 
@@ -597,6 +598,7 @@
     alert: document.querySelector('[data-alert="b"]'),
     value: document.querySelector('[data-output="b-diameter"] [data-value]'),
     half: document.querySelector('[data-out="b-half"]'),
+    sideLabel: document.querySelector('[data-side-label="b"]'),
     full: document.querySelector('[data-out="b-full"]'),
     dms: document.querySelector('[data-out="b-dms"]'),
   };
@@ -609,6 +611,10 @@
     showHint(cardB.length.hint, length.invalid ? NUMBER_MESSAGE : "", [cardB.length.input]);
 
     const angle = readAngle("b");
+    /* В общем режиме «на сторону» показываем по выбранному отсчёту: от оси или от торца. */
+    const sideFromFace =
+      radioValue("b-angle-kind") === "full" && radioValue("b-angle-ref") === "face";
+    cardB.sideLabel.textContent = sideFromFace ? "Угол на сторону от торца" : "Угол на сторону от оси";
     cardB.alert.hidden = true;
 
     if (!angle.half || !known.value || !length.value) {
@@ -634,9 +640,10 @@
       : known.value + 2 * length.value * tan;
 
     cardB.label.textContent = knownIsBig ? "Меньший диаметр d" : "Больший диаметр D";
-    cardB.half.textContent = formatNumber(angle.half, 2) + "°";
+    const sideAngle = sideFromFace ? 90 - angle.half : angle.half;
+    cardB.half.textContent = formatNumber(sideAngle, 2) + "°";
     cardB.full.textContent = formatNumber(2 * angle.half, 2) + "°";
-    cardB.dms.textContent = formatDms(angle.half);
+    cardB.dms.textContent = formatDms(sideAngle);
 
     if (!(other > 0)) {
       cardB.value.textContent = EMPTY_VALUE;
@@ -664,6 +671,7 @@
     small: field("c-small", "hint-c-small"),
     value: document.querySelector('[data-output="c-length"] [data-value]'),
     half: document.querySelector('[data-out="c-half"]'),
+    sideLabel: document.querySelector('[data-side-label="c"]'),
     full: document.querySelector('[data-out="c-full"]'),
     dms: document.querySelector('[data-out="c-dms"]'),
   };
@@ -681,6 +689,10 @@
     showHint(cardC.small.hint, smallMessage, [cardC.small.input]);
 
     const angle = readAngle("c");
+    /* В общем режиме «на сторону» показываем по выбранному отсчёту: от оси или от торца. */
+    const sideFromFace =
+      radioValue("c-angle-kind") === "full" && radioValue("c-angle-ref") === "face";
+    cardC.sideLabel.textContent = sideFromFace ? "Угол на сторону от торца" : "Угол на сторону от оси";
 
     if (!big.value || !small.value || !angle.half || smallMessage) {
       cardC.value.textContent = EMPTY_VALUE;
@@ -693,9 +705,10 @@
 
     const length = (big.value - small.value) / (2 * Math.tan(radians(angle.half)));
 
-    cardC.half.textContent = formatNumber(angle.half, 2) + "°";
+    const sideAngle = sideFromFace ? 90 - angle.half : angle.half;
+    cardC.half.textContent = formatNumber(sideAngle, 2) + "°";
     cardC.full.textContent = formatNumber(2 * angle.half, 2) + "°";
-    cardC.dms.textContent = formatDms(angle.half);
+    cardC.dms.textContent = formatDms(sideAngle);
     cardC.value.textContent = formatNumber(length, 2);
 
     drawCone("c", big.value, small.value, length, "length", radioValue("c-angle-ref"), radioValue("c-angle-kind"));
