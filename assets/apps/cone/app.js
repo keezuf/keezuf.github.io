@@ -99,6 +99,19 @@
 
   /* Строит схему по размерам: важен только масштаб, пропорции и угол сохраняются. */
   function renderCone(svg, big, small, length, accent, angleRef, angleKind) {
+    /* Схема собрана из элементов с data-el: если разметка разошлась с кодом,
+       тихо выходим, чтобы не ловить TypeError на пустом элементе. */
+    const required = [
+      "shape", "axis",
+      "ext-small", "ext-big", "ext-length", "ext-angle",
+      "dim-small", "dim-big", "dim-length",
+      "angle", "arrows-small", "arrows-big", "arrows-length", "arrows-arc",
+      "label-big", "label-small", "label-length", "label-alpha",
+    ];
+    if (required.some((name) => !svg.querySelector('[data-el="' + name + '"]'))) {
+      return false;
+    }
+
     /* Геометрия рисуется крупно, а кадр в конце подгоняется под содержимое:
        поэтому схема занимает всю ширину карточки, а подписи остаются мелкими. */
     const scale = 260 / Math.max(big, length);
@@ -381,7 +394,17 @@
     /* Кадр — постоянной пропорции: окно схемы всегда максимальной высоты,
        даже если конус длинный и рисунок получился широким и низким.
        Содержимое ставим по центру кадра. */
-    const box = svg.getBBox();
+    let box = null;
+    try {
+      box = svg.getBBox();
+    } catch (error) {
+      box = null;
+    }
+    if (!box || !(box.width > 0) || !(box.height > 0)) {
+      /* Схема без раскладки (например, в скрытом блоке) — запасной кадр. */
+      svg.setAttribute("viewBox", "0 0 300 375");
+      return true;
+    }
     const FRAME_RATIO = 0.8;
     let viewW = Math.max(box.width + 16, 300);
     let viewH = Math.max(box.height + 16, viewW / FRAME_RATIO);
@@ -389,25 +412,36 @@
     const viewX = box.x + box.width / 2 - viewW / 2;
     const viewY = box.y + box.height / 2 - viewH / 2;
     svg.setAttribute("viewBox", [round(viewX), round(viewY), round(viewW), round(viewH)].join(" "));
+    return true;
   }
 
   function figureOf(key) {
-    return document.querySelector('[data-cone="' + key + '"]').closest("[data-figure]");
+    const svg = document.querySelector('[data-cone="' + key + '"]');
+    return svg ? svg.closest("[data-figure]") : null;
   }
 
   function drawCone(key, big, small, length, accent, angleRef, angleKind) {
     const figure = figureOf(key);
+    const svg = figure ? figure.querySelector("svg") : null;
+    if (!figure || !svg) {
+      return;
+    }
     if (!(big > 0 && small > 0 && length > 0 && big > small)) {
       figure.hidden = true;
       return;
     }
     /* Рисуем на видимой схеме: иначе getBBox() вернёт нули. */
     figure.hidden = false;
-    renderCone(document.querySelector('[data-cone="' + key + '"]'), big, small, length, accent, angleRef, angleKind);
+    if (!renderCone(svg, big, small, length, accent, angleRef, angleKind)) {
+      figure.hidden = true;
+    }
   }
 
   function hideCone(key) {
-    figureOf(key).hidden = true;
+    const figure = figureOf(key);
+    if (figure) {
+      figure.hidden = true;
+    }
   }
 
   /* --- Угол: разбор формата ввода --- */
