@@ -309,7 +309,12 @@
       extAngle.setAttribute("d", "");
     }
 
-    /* Подпись: у общего угла — над осью, у остальных — снаружи дуги по её радиусу. */
+    /* Подпись — обозначение того угла, который показывает дуга:
+       на сторону от оси — α, от торца — 90° − α, общий — 2α. */
+    const faceArc = angleKind !== "full" && angleRef === "face";
+    labelAlpha.textContent = angleKind === "full" ? "2α" : faceArc ? "90° − α" : "α";
+
+    /* У общего угла — над осью, у остальных — снаружи дуги по её радиусу. */
     if (labelShift) {
       labelAlpha.setAttribute("x", round(arcMid.x + labelShift.x));
       labelAlpha.setAttribute("y", round(arcMid.y + labelShift.y));
@@ -319,7 +324,8 @@
       labelAlpha.setAttribute("x", round(arcMid.x + (radial.x / radialLength) * 14));
       labelAlpha.setAttribute("y", round(arcMid.y + (radial.y / radialLength) * 14 + 4));
     }
-    labelAlpha.setAttribute("text-anchor", "middle");
+    /* Длинную подпись у дуги от торца прижимаем к ней и отпускаем в свободную сторону. */
+    labelAlpha.setAttribute("text-anchor", faceArc ? (flip ? "end" : "start") : "middle");
 
     /* Стрелки: размерные и две на дуге угла — как в схеме шага. */
     const arcArrow = 7.5;
@@ -372,16 +378,16 @@
       svg.querySelector('[data-el="' + el + '"]').classList.toggle("is-accent", accentTargets.includes(el));
     });
 
-    /* Кадр — по содержимому: рисунок занимает почти всю ширину карточки. */
+    /* Кадр — постоянной пропорции: окно схемы всегда максимальной высоты,
+       даже если конус длинный и рисунок получился широким и низким.
+       Содержимое ставим по центру кадра. */
     const box = svg.getBBox();
-    let viewX = box.x - 8;
-    let viewY = box.y - 8;
-    let viewW = box.width + 16;
-    const viewH = box.height + 16;
-    if (viewW < 300) {
-      viewX -= (300 - viewW) / 2;
-      viewW = 300;
-    }
+    const FRAME_RATIO = 0.8;
+    let viewW = Math.max(box.width + 16, 300);
+    let viewH = Math.max(box.height + 16, viewW / FRAME_RATIO);
+    viewW = Math.max(viewW, viewH * FRAME_RATIO);
+    const viewX = box.x + box.width / 2 - viewW / 2;
+    const viewY = box.y + box.height / 2 - viewH / 2;
     svg.setAttribute("viewBox", [round(viewX), round(viewY), round(viewW), round(viewH)].join(" "));
   }
 
