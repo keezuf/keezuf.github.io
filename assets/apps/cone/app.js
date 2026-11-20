@@ -223,7 +223,8 @@
       const vertex = { x: screenX0, y: topSmall };
       const leg = Math.hypot(screenX1 - screenX0, topBig - topSmall) || 1;
       const generatrix = { x: (screenX1 - screenX0) / leg, y: (topBig - topSmall) / leg };
-      const arcRadius = Math.min(lengthPx * 0.32, heightBig * 0.85);
+      /* Дуга доходит до середины образующей, поэтому радиус — половина образующей. */
+      const arcRadius = leg / 2;
       const thetaStart = Math.PI / 2;
       const thetaEnd = Math.atan2(-generatrix.y, generatrix.x);
       const midAngle = (thetaStart + thetaEnd) / 2;
@@ -255,7 +256,9 @@
       );
 
       /* Выноска от торца вверх. */
-      extAngle.setAttribute("d", extension(vertex.x, vertex.y, vertex.x, vertex.y - arcRadius - 6));
+      /* Выноска — не короче наружного диаметра: не ниже верхней кромки большого торца. */
+      const extTop = Math.min(topBig, vertex.y - arcRadius) - 6;
+      extAngle.setAttribute("d", extension(vertex.x, vertex.y, vertex.x, extTop));
     } else {
       /* Угол от оси: дуга от оси до образующей, радиус — до середины конуса. */
       const arcRadius = radius / 1.2;
