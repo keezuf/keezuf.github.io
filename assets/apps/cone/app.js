@@ -98,7 +98,7 @@
   }
 
   /* Строит схему по размерам: важен только масштаб, пропорции и угол сохраняются. */
-  function renderCone(svg, big, small, length, accent, angleRef) {
+  function renderCone(svg, big, small, length, accent, angleRef, angleKind) {
     /* Геометрия рисуется крупно, а кадр в конце подгоняется под содержимое:
        поэтому схема занимает всю ширину карточки, а подписи остаются мелкими. */
     const scale = 260 / Math.max(big, length);
@@ -217,8 +217,31 @@
     let arcSweep;
     let arcStartDir;
     let arcEndDir;
+    let labelShift;
 
-    if (angleRef === "face") {
+    if (angleKind === "full") {
+      /* Общий угол — дуга между верхней и нижней образующими, у середины схемы. */
+      const arcRadius = radius / 1.2;
+      const reach = { x: side * radius * Math.cos(halfAngle), y: radius * Math.sin(halfAngle) };
+
+      arcStart = { x: apexX + reach.x, y: VIEW.axisY - reach.y };
+      arcEnd = { x: apexX + reach.x, y: VIEW.axisY + reach.y };
+      arcMid = { x: apexX + side * radius, y: VIEW.axisY };
+      arcCenter = { x: apexX, y: VIEW.axisY };
+      arcSweep = flip ? 0 : 1;
+      arcStartDir = { x: -side * Math.sin(halfAngle), y: -Math.cos(halfAngle) };
+      arcEndDir = { x: -side * Math.sin(halfAngle), y: Math.cos(halfAngle) };
+      labelShift = { x: 0, y: -16 };
+
+      anglePath.setAttribute(
+        "d",
+        "M" + round(arcStart.x) + " " + round(arcStart.y) +
+          "A" + round(arcRadius) + " " + round(arcRadius) + " 0 0 " + arcSweep + " " +
+          round(arcEnd.x) + " " + round(arcEnd.y)
+      );
+
+      extAngle.setAttribute("d", "");
+    } else if (angleRef === "face") {
       /* Угол между торцом и образующей: дуга у верхнего угла малого торца. */
       const vertex = { x: screenX0, y: topSmall };
       const leg = Math.hypot(screenX1 - screenX0, topBig - topSmall) || 1;
@@ -285,11 +308,16 @@
       extAngle.setAttribute("d", "");
     }
 
-    /* Подпись — снаружи дуги, по её радиусу. */
-    const radial = { x: arcMid.x - arcCenter.x, y: arcMid.y - arcCenter.y };
-    const radialLength = Math.hypot(radial.x, radial.y) || 1;
-    labelAlpha.setAttribute("x", round(arcMid.x + (radial.x / radialLength) * 14));
-    labelAlpha.setAttribute("y", round(arcMid.y + (radial.y / radialLength) * 14 + 4));
+    /* Подпись: у общего угла — над осью, у остальных — снаружи дуги по её радиусу. */
+    if (labelShift) {
+      labelAlpha.setAttribute("x", round(arcMid.x + labelShift.x));
+      labelAlpha.setAttribute("y", round(arcMid.y + labelShift.y));
+    } else {
+      const radial = { x: arcMid.x - arcCenter.x, y: arcMid.y - arcCenter.y };
+      const radialLength = Math.hypot(radial.x, radial.y) || 1;
+      labelAlpha.setAttribute("x", round(arcMid.x + (radial.x / radialLength) * 14));
+      labelAlpha.setAttribute("y", round(arcMid.y + (radial.y / radialLength) * 14 + 4));
+    }
     labelAlpha.setAttribute("text-anchor", "middle");
 
     /* Стрелки: размерные и две на дуге угла — как в схеме шага. */
@@ -360,7 +388,7 @@
     return document.querySelector('[data-cone="' + key + '"]').closest("[data-figure]");
   }
 
-  function drawCone(key, big, small, length, accent, angleRef) {
+  function drawCone(key, big, small, length, accent, angleRef, angleKind) {
     const figure = figureOf(key);
     if (!(big > 0 && small > 0 && length > 0 && big > small)) {
       figure.hidden = true;
@@ -368,7 +396,7 @@
     }
     /* Рисуем на видимой схеме: иначе getBBox() вернёт нули. */
     figure.hidden = false;
-    renderCone(document.querySelector('[data-cone="' + key + '"]'), big, small, length, accent, angleRef);
+    renderCone(document.querySelector('[data-cone="' + key + '"]'), big, small, length, accent, angleRef, angleKind);
   }
 
   function hideCone(key) {
@@ -557,7 +585,7 @@
     cardA.slope.textContent = formatNumber(taper * 50, 1) + " %";
     cardA.dms.textContent = formatDms(half);
 
-    drawCone("a", big.value, small.value, length.value, "angle", "axis");
+    drawCone("a", big.value, small.value, length.value, "angle", "axis", "side");
   }
 
   /* --- Карточка «диаметр по углу» --- */
@@ -624,7 +652,8 @@
       knownIsBig ? other : known.value,
       length.value,
       knownIsBig ? "small" : "big",
-      radioValue("b-angle-ref")
+      radioValue("b-angle-ref"),
+      radioValue("b-angle-kind")
     );
   }
 
@@ -668,7 +697,7 @@
     cardC.dms.textContent = formatDms(angle.half);
     cardC.value.textContent = formatNumber(length, 2);
 
-    drawCone("c", big.value, small.value, length, "length", radioValue("c-angle-ref"));
+    drawCone("c", big.value, small.value, length, "length", radioValue("c-angle-ref"), radioValue("c-angle-kind"));
   }
 
   /* --- Связывание --- */
