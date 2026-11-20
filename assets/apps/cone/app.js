@@ -231,7 +231,8 @@
       arcSweep = flip ? 0 : 1;
       arcStartDir = { x: -side * Math.sin(halfAngle), y: -Math.cos(halfAngle) };
       arcEndDir = { x: -side * Math.sin(halfAngle), y: Math.cos(halfAngle) };
-      labelShift = { x: 0, y: -16 };
+      /* Подпись — рядом с дугой, но не на ней: сдвиг от вершины и вверх от оси. */
+      labelShift = { x: side * 18, y: -14 };
 
       anglePath.setAttribute(
         "d",
