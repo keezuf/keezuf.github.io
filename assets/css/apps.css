@@ -1,0 +1,210 @@
+/* Общие блоки интерфейса приложений: карточка, поля ввода, результат, подвал.
+   Файл подключается раньше собственного app.css приложения, поэтому приложение
+   может перекрывать общие правила. Здесь только то, что нужно всем приложениям;
+   сетки, схемы и особые поля живут в app.css приложения. */
+[hidden] {
+  display: none !important;
+}
+
+.calc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: clamp(0.95rem, 2.4vw, 1.3rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(24, 32, 46, 0.72), rgba(16, 20, 29, 0.58));
+}
+
+/* Карточка на всю ширину сетки. */
+.calc-card--wide {
+  grid-column: 1 / -1;
+}
+
+.calc-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.calc-note {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.calc-fields {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.field-label {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.field-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(8, 11, 17, 0.6);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-box:hover {
+  border-color: #4a5c80;
+}
+
+/* Фокус показываем на всём поле, а не на тонкой строке ввода. */
+.field-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(143, 176, 255, 0.18);
+}
+
+.field-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.52rem 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-input:focus {
+  outline: none;
+}
+
+.field-input::placeholder {
+  color: var(--text-dim);
+}
+
+.field-unit {
+  flex: 0 0 auto;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.field-hint {
+  color: #ffb0b0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.calc-result {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.calc-result-label {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.calc-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.calc-number {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: clamp(1.55rem, 5.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-unit {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* Цвет значения — цвет параметра. Утилита должна перекрывать локальные цвета
+   компонентов (строки, значения в группах), поэтому !important: app.css
+   приложения подключается позже и при равной специфичности выиграл бы он. */
+.value-accent {
+  color: var(--accent) !important;
+}
+
+.value-mint {
+  color: var(--mint) !important;
+}
+
+/* Второстепенные значения: общий угол, угол от торца, конусность. */
+.calc-extra {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+
+.calc-extra > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.calc-extra dt {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.calc-extra dd {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Ошибка расчёта: числа введены верно, но ответа не существует. */
+.calc-alert {
+  margin-top: 0.5rem;
+  color: #ffb0b0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.calc-formula {
+  margin-top: 0.45rem;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.calc-foot {
+  max-width: 72ch;
+  margin-top: 1.1rem;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
