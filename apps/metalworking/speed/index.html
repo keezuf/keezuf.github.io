@@ -4,94 +4,128 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d12">
-  <title>Скорость резания — Металлобработка</title>
-  <meta name="description" content="Калькулятор токарной обработки: частота вращения шпинделя по скорости резания и диаметру и обратный расчёт скорости резания по оборотам.">
+  <title>Скорость резания — Металлообработка</title>
+  <meta name="description" content="Калькулятор скорости резания и частоты вращения шпинделя: расчёт по диаметру, справочные скорости по материалам инструмента и заготовки, поправка на охлаждение.">
   <link rel="canonical" href="https://keezuf.github.io/apps/metalworking/speed/">
-  <link rel="icon" href="../../../assets/img/favicon.svg?v=c74acede" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../assets/css/base.css?v=c74acede">
-  <link rel="stylesheet" href="../../../assets/apps/speed/app.css?v=c74acede">
-  <script src="../../../assets/js/embed.js?v=c74acede" defer></script>
+  <link rel="icon" href="../../../assets/img/favicon.svg?v=bb938cc5" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=bb938cc5">
+  <link rel="stylesheet" href="../../../assets/css/apps.css?v=bb938cc5">
+  <link rel="stylesheet" href="../../../assets/apps/speed/app.css?v=bb938cc5">
+  <script src="../../../assets/js/embed.js?v=bb938cc5" defer></script>
 </head>
 <body class="app-page">
   <main class="app-shell">
     <h1 class="visually-hidden">Скорость резания и частота вращения шпинделя</h1>
-    <p class="app-lead">Два расчёта для токарной обработки: сколько оборотов нужно для заданной скорости резания и какую скорость резания даёт выбранная частота вращения.</p>
+    <p class="app-lead">Подберите частоту вращения под нужную скорость резания или узнайте скорость, которая получится на выбранных оборотах. Справочные скорости по материалам помогут задать исходное значение.</p>
 
-    <div class="calc-grid">
-      <section class="calc-card" aria-labelledby="calc-rpm-title">
-        <h2 class="calc-title" id="calc-rpm-title">Обороты по скорости резания</h2>
-        <p class="calc-note">Задайте целевую скорость резания и диаметр обработки — получите нужную частоту вращения шпинделя.</p>
+    <div class="speed-grid">
+      <section class="calc-card" aria-labelledby="calc-title">
+        <h2 class="calc-title" id="calc-title">Универсальный калькулятор расчёта скорости резания и частоты вращения шпинделя</h2>
 
-        <div class="calc-fields">
-          <div class="field">
-            <label class="field-label" for="v-target">Скорость резания, м/мин</label>
-            <div class="field-box">
-              <input class="field-input" id="v-target" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="120" value="120" aria-describedby="hint-v-target">
-              <span class="field-unit" aria-hidden="true">м/мин</span>
-            </div>
-            <p class="field-hint" id="hint-v-target" hidden></p>
-          </div>
-
-          <div class="field">
-            <label class="field-label" for="d-rpm">Диаметр обработки, мм</label>
-            <div class="field-box">
-              <input class="field-input" id="d-rpm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="50" value="50" aria-describedby="hint-d-rpm">
-              <span class="field-unit" aria-hidden="true">мм</span>
-            </div>
-            <p class="field-hint" id="hint-d-rpm" hidden></p>
-          </div>
+        <div class="calc-result calc-result--lead">
+          <p class="calc-result-label" id="calc-result-label">Частота вращения</p>
+          <output class="calc-value" aria-live="polite" aria-labelledby="calc-result-label">
+            <span class="calc-number value-mint" id="calc-result-value">763,9</span>
+            <span class="calc-unit" id="calc-result-unit">об/мин</span>
+          </output>
+          <p class="calc-formula" id="calc-formula">n = 1000 · v / (π · D)</p>
+          <p class="calc-alert" id="calc-alert" role="alert" hidden></p>
         </div>
 
-        <div class="calc-result">
-          <p class="calc-result-label">Нужная частота вращения</p>
-          <output class="calc-value" for="v-target d-rpm" aria-live="polite" data-output="rpm">
-            <span class="calc-number" data-value>—</span>
-            <span class="calc-unit">об/мин</span>
-          </output>
-          <p class="calc-formula">n = 1000 · v / (π · D)</p>
+        <fieldset class="seg">
+          <legend class="seg-legend">Что вычислить?</legend>
+          <div class="seg-track">
+            <label class="seg-option">
+              <input type="radio" name="calc-mode" value="rpm" checked>
+              <span>Обороты</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="calc-mode" value="speed">
+              <span>Скорость резания</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="calc-fields">
+          <div class="field" data-mode-field="rpm">
+            <label class="field-label" for="input-speed">Скорость резания, м/мин</label>
+            <div class="field-box">
+              <input class="field-input" id="input-speed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="120" value="120" aria-describedby="hint-input-speed">
+              <span class="field-unit" aria-hidden="true">м/мин</span>
+            </div>
+            <p class="field-hint" id="hint-input-speed" hidden></p>
+          </div>
+
+          <div class="field" data-mode-field="speed" hidden>
+            <label class="field-label" for="input-rpm">Частота вращения, об/мин</label>
+            <div class="field-box">
+              <input class="field-input" id="input-rpm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="800" value="800" aria-describedby="hint-input-rpm">
+              <span class="field-unit" aria-hidden="true">об/мин</span>
+            </div>
+            <p class="field-hint" id="hint-input-rpm" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="input-diameter">Диаметр обработки/инструмента, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="input-diameter" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="50" value="50" aria-describedby="hint-input-diameter">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-input-diameter" hidden></p>
+          </div>
         </div>
       </section>
 
-      <section class="calc-card" aria-labelledby="calc-speed-title">
-        <h2 class="calc-title" id="calc-speed-title">Скорость резания по оборотам</h2>
-        <p class="calc-note">Задайте частоту вращения и диаметр обработки — получите скорость резания, которая получится на таком режиме.</p>
+      <section class="calc-card" aria-labelledby="reference-title">
+        <h2 class="calc-title" id="reference-title">Типичные скорости резания в зависимости от материала инструмента/заготовки</h2>
+        <p class="calc-note">Выберите материал инструмента и заготовки — калькулятор рассчитает ориентировочную скорость резания. Кнопка «Вставить значение» перенесёт её в расчёт оборотов.</p>
 
         <div class="calc-fields">
           <div class="field">
-            <label class="field-label" for="rpm-actual">Частота вращения, об/мин</label>
+            <label class="field-label" for="tool-material">Материал инструмента</label>
             <div class="field-box">
-              <input class="field-input" id="rpm-actual" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="800" value="800" aria-describedby="hint-rpm-actual">
-              <span class="field-unit" aria-hidden="true">об/мин</span>
+              <select class="field-input field-select" id="tool-material" aria-describedby="tool-material-note" disabled></select>
             </div>
-            <p class="field-hint" id="hint-rpm-actual" hidden></p>
+            <p class="calc-note ref-note" id="tool-material-note"></p>
           </div>
 
           <div class="field">
-            <label class="field-label" for="d-speed">Диаметр обработки, мм</label>
+            <label class="field-label" for="workpiece-material">Обрабатываемый материал</label>
             <div class="field-box">
-              <input class="field-input" id="d-speed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="50" value="50" aria-describedby="hint-d-speed">
-              <span class="field-unit" aria-hidden="true">мм</span>
+              <select class="field-input field-select" id="workpiece-material" aria-describedby="workpiece-material-note" disabled></select>
             </div>
-            <p class="field-hint" id="hint-d-speed" hidden></p>
+            <p class="calc-note ref-note" id="workpiece-material-note"></p>
           </div>
+
+          <label class="ref-check">
+            <input type="checkbox" id="coolant" disabled>
+            <span>Охлаждение</span>
+          </label>
         </div>
+
+        <p class="calc-note ref-status" id="reference-status" role="status">Загрузка справочных данных…</p>
+        <p class="calc-alert" id="reference-error" role="alert" hidden></p>
 
         <div class="calc-result">
           <p class="calc-result-label">Скорость резания</p>
-          <output class="calc-value" for="rpm-actual d-speed" aria-live="polite" data-output="speed">
-            <span class="calc-number" data-value>—</span>
-            <span class="calc-unit">м/мин</span>
-          </output>
-          <p class="calc-formula">v = π · D · n / 1000</p>
+          <div class="ref-speed-row">
+            <output class="calc-value" aria-live="polite">
+              <span class="calc-number value-accent" id="reference-value">—</span>
+              <span class="calc-unit">м/мин</span>
+            </output>
+            <button class="button ref-insert" id="apply-reference" type="button" disabled>Вставить значение<span class="visually-hidden"> в карточку 1, режим «Обороты»</span></button>
+          </div>
+          <p class="calc-note ref-apply-note" id="apply-note">Вставится в карточку 1: —</p>
+          <p class="calc-formula">v = v инструмента × Km × 1,2 при охлаждении</p>
         </div>
       </section>
     </div>
 
-    <p class="calc-foot">Обозначения: v — скорость резания, м/мин; D — диаметр обработки, мм; n — частота вращения шпинделя, об/мин. Расчёт идёт по π ≈ 3,14159, на экране значение округлено.</p>
+    <p class="calc-foot">Обозначения: v — скорость резания, м/мин; D — диаметр обработки/инструмента, мм; n — частота вращения шпинделя, об/мин; Km — коэффициент обрабатываемого материала. Расчёт оборотов и скорости идёт по π ≈ 3,14159, значения на экране округлены до 0,1.</p>
   </main>
 
-  <script src="../../../assets/js/number-input.js?v=c74acede" defer></script>
-  <script src="../../../assets/apps/speed/app.js?v=c74acede" defer></script>
+  <script src="../../../assets/js/number-input.js?v=bb938cc5" defer></script>
+  <script src="../../../assets/apps/speed/app.js?v=bb938cc5" defer></script>
 
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c6d6e0b0d92b46e0b3321fcfb130423d"}'></script>
