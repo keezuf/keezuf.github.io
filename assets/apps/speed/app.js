@@ -63,6 +63,10 @@
     return checked ? checked.value : "rpm";
   }
 
+  /* Какой режим сейчас на экране: нужно, чтобы при переключении перенести
+     посчитанное значение в поле нового режима. */
+  let activeMode = "rpm";
+
   /* Подпись, единица, формула и цвет результата — по выбранному режиму. */
   function syncMode(mode) {
     const meta = TEXT.modes[mode] || TEXT.modes.rpm;
@@ -121,8 +125,37 @@
     calcAlert.hidden = !overflow;
   }
 
+  /* Посчитанное значение текущего режима по полям ввода; null, если считать нечего. */
+  function currentValue() {
+    const first = readNumber(activeMode === "rpm" ? speedInput : rpmInput);
+    const diameter = readNumber(diameterInput);
+
+    if (first.empty || first.invalid || diameter.empty || diameter.invalid) {
+      return null;
+    }
+
+    const value =
+      activeMode === "rpm"
+        ? (1000 * first.value) / (Math.PI * diameter.value)
+        : (Math.PI * diameter.value * first.value) / 1000;
+
+    return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
   function applyMode() {
     const mode = currentMode();
+
+    /* Режимы показывают одну и ту же деталь с двух сторон: при переключении
+       переносим посчитанное значение в поле нового режима, а не оставляем
+       в нём старое число. */
+    if (mode !== activeMode) {
+      const carried = currentValue();
+      if (carried !== null) {
+        (mode === "rpm" ? speedInput : rpmInput).value = inputFormat.format(carried);
+      }
+      activeMode = mode;
+    }
+
     syncMode(mode);
     updateCalculator();
   }
@@ -347,9 +380,12 @@
       return;
     }
 
-    speedInput.value = inputFormat.format(referenceSpeed);
+    /* Сначала переключаем режим (он перенесёт своё значение), затем кладём
+       скорость из справочника: она важнее перенесённой. */
     rpmModeRadio.checked = true;
     applyMode();
+    speedInput.value = inputFormat.format(referenceSpeed);
+    updateCalculator();
 
     applyNote.textContent =
       TEXT.insertedPrefix +
