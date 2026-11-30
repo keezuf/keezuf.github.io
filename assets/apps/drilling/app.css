@@ -153,27 +153,12 @@
   line-height: 1.45;
 }
 
-/* Схемы */
-.f-part {
-  fill: rgba(143, 176, 255, 0.05);
-  stroke: var(--line-strong);
-  stroke-width: 1.2;
-}
-
+/* Схемы: контур, оси, размерные линии, стрелки и подписи — в assets/css/apps.css.
+   Здесь только своё: отверстия, центровая окружность, кромки детали. */
 .f-bore {
   fill: #0b0d12;
   stroke: var(--line-strong);
   stroke-width: 1.2;
-}
-
-.f-axis {
-  stroke: var(--text-dim);
-  stroke-width: 0.9;
-  stroke-dasharray: 9 3 2 3;
-}
-
-.f-center {
-  fill: var(--text-muted);
 }
 
 .f-pitch {
@@ -210,82 +195,15 @@
   line-height: 1.4;
 }
 
-.f-dim {
-  stroke: var(--text);
-  stroke-width: 1.1;
-}
-
-.f-dim--a {
-  stroke: var(--accent);
-}
-
-.f-dim--b {
-  stroke: var(--mint);
-}
-
-.f-ext {
-  stroke: var(--line-strong);
-  stroke-width: 0.8;
-  stroke-dasharray: 3 3;
-}
-
-.f-arc {
-  fill: none;
-  stroke: var(--text-muted);
-  stroke-width: 1;
-}
-
-.f-note {
-  fill: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
-/* Схема «шаг отверстий»: размеры вынесены за окружность. */
-.f-ext--solid {
-  stroke-dasharray: none;
-}
-
+/* Радиусы к соседним отверстиям в схеме «шаг отверстий». */
 .f-radius {
   stroke: var(--text-dim);
   stroke-width: 0.9;
 }
 
-.f-arrow {
-  fill: none;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.f-arrow--a {
-  stroke: var(--accent);
-}
-
-.f-arrow--b {
-  stroke: var(--mint);
-}
-
-.f-arrow--muted {
-  stroke: var(--text-muted);
-}
-
-.f-chord-text {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-}
-
+/* В схемах контроля подписи размеров крупнее общих. */
 .ctrl-figure .f-chord-text {
   font-size: 13px;
-}
-
-.f-chord-text--a {
-  fill: var(--accent);
-}
-
-.f-chord-text--b {
-  fill: var(--mint);
 }
 
 @media (max-width: 560px) {
