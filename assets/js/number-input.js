@@ -35,4 +35,27 @@
     }
     return { value };
   };
+
+  /* Отклонения размеров: те же правила, но число может быть отрицательным
+     и нулевым. Минус принимаем любой — машинописный или типографский. */
+  window.Keezuf.readSigned = function readSigned(input) {
+    const cleaned = input.value
+      .replace(/[\s\u00a0\u202f]/g, "")
+      .replace(/[\u2212\u2013\u2014]/g, "-")
+      .replace(/,/g, ".")
+      .replace(/\.$/, "");
+
+    if (cleaned === "") {
+      return { empty: true };
+    }
+    if (!/^[+-]?\d*\.?\d+$/.test(cleaned)) {
+      return { invalid: true };
+    }
+
+    const value = Number(cleaned);
+    if (!Number.isFinite(value)) {
+      return { invalid: true };
+    }
+    return { value };
+  };
 })();

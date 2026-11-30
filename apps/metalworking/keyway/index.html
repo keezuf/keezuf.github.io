@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Фрезеровка шпон паза — Металлообработка</title>
+  <meta name="description" content="Три расчёта при фрезеровке шпон паза: перемещение до центра вала от касания фрезой, глубина паза с припуском на диаметр и длина фрезерования по длине паза.">
+  <link rel="canonical" href="https://keezuf.github.io/apps/metalworking/keyway/">
+  <link rel="icon" href="../../../assets/img/favicon.svg?v=e1624982" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=e1624982">
+  <link rel="stylesheet" href="../../../assets/css/apps.css?v=e1624982">
+  <link rel="stylesheet" href="../../../assets/apps/keyway/app.css?v=e1624982">
+  <script src="../../../assets/js/embed.js?v=e1624982" defer></script>
+</head>
+<body class="app-page">
+  <main class="app-shell">
+    <h1 class="visually-hidden">Фрезеровка шпон паза: центр вала, глубина и длина паза</h1>
+    <p class="app-lead">Три расчёта: выход в центр вала, глубина паза и длина фрезерования. Размеры в миллиметрах.</p>
+
+    <div class="keyway-grid">
+      <section class="calc-card" aria-labelledby="center-title">
+        <h2 class="calc-title" id="center-title">Центр вала</h2>
+        <p class="calc-note">Сколько пройти от касания фрезой края шейки вала до оси.</p>
+
+        <div class="calc-fields">
+          <div class="field">
+            <label class="field-label" for="center-drawing">Диаметр вала по чертежу, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="center-drawing" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="50" value="50" aria-describedby="hint-center-drawing">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-center-drawing" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="center-actual">Фактический диаметр вала, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="center-actual" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="50,5" value="50,5" aria-describedby="hint-center-actual">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-center-actual" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="center-mill">Диаметр фрезы, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="center-mill" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="8" value="8" aria-describedby="hint-center-mill">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-center-mill" hidden></p>
+          </div>
+        </div>
+
+        <p class="keyway-note" id="center-note" hidden></p>
+
+        <div class="calc-result">
+          <p class="calc-result-label">Перемещение от касания до оси</p>
+          <output class="calc-value" for="center-drawing center-actual center-mill" aria-live="polite">
+            <span class="calc-number value-accent" data-out="center-move">—</span>
+            <span class="calc-unit">мм</span>
+          </output>
+          <dl class="calc-extra">
+            <div>
+              <dt>Припуск на диаметр</dt>
+              <dd data-out="center-stock">—</dd>
+            </div>
+            <div>
+              <dt>Припуск на сторону</dt>
+              <dd data-out="center-stock-side">—</dd>
+            </div>
+          </dl>
+          <p class="calc-formula">X = (Dфакт + dфр) / 2</p>
+        </div>
+
+        <figure class="keyway-figure" data-figure="center">
+          <svg class="keyway-fig" role="img" aria-label="Схема: фреза касается края шейки вала" data-keyway="center"></svg>
+          <figcaption class="keyway-caption">Фреза касается края шейки вала; размер — перемещение до оси.</figcaption>
+        </figure>
+      </section>
+
+      <section class="calc-card" aria-labelledby="depth-title">
+        <h2 class="calc-title" id="depth-title">Глубина паза</h2>
+        <p class="calc-note">Сколько пройти от касания фрезой верха вала до дна паза.</p>
+        <p class="keyway-shared" data-shared="depth">—</p>
+
+        <div class="calc-fields">
+          <div class="field">
+            <label class="field-label" for="depth-value">Глубина паза по чертежу, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="depth-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="8" value="8" aria-describedby="hint-depth-value">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-depth-value" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="depth-allowance">Припуск на глубину, + мм</label>
+            <div class="field-box">
+              <input class="field-input" id="depth-allowance" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="если есть" value="0,2" aria-describedby="hint-depth-allowance">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-depth-allowance" hidden></p>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <p class="calc-result-label">Углубиться от касания</p>
+          <output class="calc-value" for="depth-value depth-allowance" aria-live="polite">
+            <span class="calc-number value-accent" data-out="depth-cut">—</span>
+            <span class="calc-unit">мм</span>
+          </output>
+          <p class="calc-alert" role="alert" data-alert="depth" hidden></p>
+          <dl class="calc-extra">
+            <div>
+              <dt>Припуск на сторону</dt>
+              <dd data-out="depth-stock">—</dd>
+            </div>
+            <div data-row="depth-limit" hidden>
+              <dt>Предел с припуском</dt>
+              <dd data-out="depth-limit">—</dd>
+            </div>
+          </dl>
+          <p class="calc-formula">t = h + (Dфакт − D) / 2</p>
+        </div>
+
+        <figure class="keyway-figure" data-figure="depth" hidden>
+          <svg class="keyway-fig" role="img" aria-label="Схема глубины шпон паза" data-keyway="depth"></svg>
+          <figcaption class="keyway-caption">Глубина — от фактической поверхности; после шлифовки она станет чертёжной.</figcaption>
+        </figure>
+      </section>
+
+      <section class="calc-card" aria-labelledby="length-title">
+        <h2 class="calc-title" id="length-title">Длина паза</h2>
+        <p class="calc-note">Сколько пройти фрезой вдоль паза, чтобы получить его длину.</p>
+        <p class="keyway-shared" data-shared="length">—</p>
+
+        <div class="calc-fields">
+          <div class="field">
+            <label class="field-label" for="length-value">Длина паза по чертежу, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="length-value" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="30" value="30" aria-describedby="hint-length-value">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-length-value" hidden></p>
+          </div>
+
+          <div class="keyway-row">
+            <div class="field">
+              <label class="field-label" for="length-low">Нижнее отклонение</label>
+              <div class="field-box">
+                <input class="field-input" id="length-low" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="−0,7" value="0" aria-describedby="hint-length-low">
+                <span class="field-unit" aria-hidden="true">мм</span>
+              </div>
+              <p class="field-hint" id="hint-length-low" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="length-high">Верхнее отклонение</label>
+              <div class="field-box">
+                <input class="field-input" id="length-high" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="+0,3" value="0" aria-describedby="hint-length-high">
+                <span class="field-unit" aria-hidden="true">мм</span>
+              </div>
+              <p class="field-hint" id="hint-length-high" hidden></p>
+            </div>
+          </div>
+
+          <p class="keyway-note">Отклонения — со знаком: −0,7 или +0,3. Пустое поле — ноль.</p>
+        </div>
+
+        <div class="calc-result">
+          <p class="calc-result-label">Длина фрезерования</p>
+          <output class="calc-value" for="length-value length-low length-high" aria-live="polite">
+            <span class="calc-number value-accent" data-out="length-travel">—</span>
+            <span class="calc-unit">мм</span>
+          </output>
+          <p class="calc-alert" role="alert" data-alert="length" hidden></p>
+          <dl class="calc-extra">
+            <div>
+              <dt>Предельные размеры паза</dt>
+              <dd data-out="length-limits">—</dd>
+            </div>
+          </dl>
+          <p class="calc-formula">Lфрез = L − dфр</p>
+        </div>
+
+        <figure class="keyway-figure" data-figure="length" hidden>
+          <svg class="keyway-fig" role="img" aria-label="Схема длины шпон паза" data-keyway="length"></svg>
+          <figcaption class="keyway-caption">Размер — между центрами фрезы в начале и в конце прохода.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <p class="calc-foot">Припуск — разница между фактическим и чертёжным диаметром; на сторону приходится половина. Поэтому на фактическом валу паз глубже чертёжного на эту половину, а после шлифовки глубина совпадает с чертежом. Длина фрезерования короче паза на диаметр фрезы: концы паза скруглены её радиусом.</p>
+  </main>
+
+  <script src="../../../assets/js/number-input.js?v=e1624982" defer></script>
+  <script src="../../../assets/apps/keyway/app.js?v=e1624982" defer></script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c6d6e0b0d92b46e0b3321fcfb130423d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
+

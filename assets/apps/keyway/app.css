@@ -1,0 +1,102 @@
+/* Фрезеровка шпон паза: три карточки — центр вала, глубина паза, длина паза.
+   Общие блоки (карточка, поля, результат) — в assets/css/apps.css,
+   чертёжные элементы (f-*) — тоже там; здесь только своё: сетка, сводка
+   перенесённых диаметров и геометрия схем. */
+
+.keyway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Диаметры, перенесённые из карточки «Центр вала». */
+.keyway-shared {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.keyway-note {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* Два отклонения в ряд — как на чертеже, друг под другом. */
+.keyway-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.7rem;
+}
+
+.keyway-figure {
+  margin: 0;
+}
+
+.keyway-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.keyway-caption {
+  margin-top: 0.4rem;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* --- Схемы ----------------------------------------------------------------- */
+
+/* Контур вала: боковые линии и обрыв. */
+.k-edge {
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.k-body {
+  fill: rgba(143, 176, 255, 0.08);
+}
+
+/* Паз в плане: выбранная канавка темнее тела вала. */
+.k-slot {
+  fill: rgba(4, 7, 11, 0.85);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+/* Линия обрыва: деталь показана фрагментом. */
+.k-break {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 0.9;
+}
+
+/* Фреза — контуром, чтобы не путалась с телом детали. */
+.k-tool {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+}
+
+.k-leader {
+  stroke: var(--text-muted);
+  stroke-width: 0.9;
+}
+
+.k-label {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* Подпись посчитанного размера на размерной линии. */
+.k-value {
+  fill: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+}
