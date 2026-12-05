@@ -17,23 +17,97 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="../../assets/img/metalworking-apple-touch.png">
   <link rel="icon" href="../../assets/img/favicon.svg?v=46401002" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/css/base.css?v=f05b623f">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=17d886fe">
+  <link rel="stylesheet" href="../../assets/css/holiday.css?v=3bedf2e0">
+  <link rel="stylesheet" href="../../assets/css/pwa-install.css?v=ae62357b">
   <script src="../../assets/js/site.js?v=1c15618b" defer></script>
   <script src="../../assets/js/workshop.js?v=a6cb114c" defer></script>
+  <script src="../../assets/js/pwa-install.js?v=aac200c6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="holiday-snow" aria-hidden="true">
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+    <span class="holiday-flake"></span>
+  </div>
 
   <header class="site-header">
     <div class="topbar wrap">
-      <a class="brand" href="../../" aria-label="Keezuf Lab — на главную">
-        <span class="brand-mark" aria-hidden="true">K</span>
-        <span>Keezuf <b>Lab</b></span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href="../../" aria-label="Keezuf Lab — на главную">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <span>Keezuf <b>Lab</b></span>
+        </a>
+        <span class="holiday-tree" aria-hidden="true">
+          <svg viewBox="0 0 24 26" width="24" height="26" focusable="false">
+            <rect x="10.5" y="21" width="3" height="3.4" rx="0.8" fill="#6b503b"/>
+            <path d="M12 12.6 L20.4 21.4 Q20.9 22 20 22 L4 22 Q3.1 22 3.6 21.4 Z" fill="#1d5244" stroke="#2f7a66" stroke-width="0.6" stroke-linejoin="round"/>
+            <path d="M12 8.2 L18.5 16 Q19 16.6 18.2 16.6 L5.8 16.6 Q5 16.6 5.5 16 Z" fill="#246654" stroke="#3b9079" stroke-width="0.6" stroke-linejoin="round"/>
+            <path d="M12 4.3 L16.6 11 Q17.1 11.6 16.3 11.6 L7.7 11.6 Q6.9 11.6 7.4 11 Z" fill="#2d7c66" stroke="#53ad94" stroke-width="0.6" stroke-linejoin="round"/>
+            <path class="tree-star" d="M12 0.8 L12.8 2.8 L14.8 3.5 L12.8 4.2 L12 6.2 L11.2 4.2 L9.2 3.5 L11.2 2.8 Z" fill="#ffd27d"/>
+            <g class="tree-lights-a">
+              <circle cx="10.2" cy="9.8" r="1.1" fill="#ffd27d"/>
+              <circle cx="14.6" cy="14.6" r="1.15" fill="#7fded4"/>
+              <circle cx="8.6" cy="19.5" r="1.15" fill="#ffd27d"/>
+            </g>
+            <g class="tree-lights-b">
+              <circle cx="13.6" cy="9.5" r="1.05" fill="#ff7b89"/>
+              <circle cx="9.6" cy="14.8" r="1.1" fill="#8fb0ff"/>
+              <circle cx="15.4" cy="19.5" r="1.15" fill="#ff7b89"/>
+            </g>
+          </svg>
+        </span>
+      </div>
       <nav class="nav" aria-label="Основная навигация">
+        <button class="nav-install" id="pwa-install-btn" type="button" hidden>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2.5v7.5"/>
+            <path d="M5 7.5 8 10.5 11 7.5"/>
+            <path d="M2.5 12.5v.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-.5"/>
+          </svg>
+          <span>Установить приложение</span>
+        </button>
         <a class="nav-link" href="../../">Главная</a>
       </nav>
     </div>
+    <div class="holiday-garland" aria-hidden="true"></div>
   </header>
 
   <main id="main">
@@ -41,6 +115,18 @@
       <div class="page-head">
         <h1>Металлообработка</h1>
       </div>
+
+      <aside class="pwa-banner" id="pwa-banner" data-pwa-key="metalworking" aria-labelledby="pwa-banner-title" hidden>
+        <div class="pwa-banner-body">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Доступно офлайн</p>
+          <h2 class="pwa-banner-title" id="pwa-banner-title">Раздел можно установить как приложение</h2>
+          <p class="pwa-banner-text">Все калькуляторы и справочники сохранятся на устройстве и будут работать прямо с главного экрана — даже без интернета.</p>
+        </div>
+        <div class="pwa-banner-actions">
+          <button class="pwa-btn" id="pwa-more-btn" type="button">Подробнее</button>
+          <button class="pwa-btn pwa-btn--ghost" id="pwa-ok-btn" type="button">Окей</button>
+        </div>
+      </aside>
     </div>
 
     <div class="tabs-bar">
@@ -58,6 +144,59 @@
         <iframe id="app-frame" src="speed/" title="Скорость резания"></iframe>
       </div>
     </div>
+
+    <dialog class="pwa-modal" id="pwa-modal" aria-labelledby="pwa-modal-title">
+      <div class="pwa-modal-inner">
+        <div class="pwa-modal-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Офлайн-режим</p>
+            <h2 id="pwa-modal-title">Как установить «Металлообработку»</h2>
+          </div>
+          <button class="pwa-modal-close" id="pwa-modal-close" type="button" aria-label="Закрыть">×</button>
+        </div>
+
+        <p class="pwa-modal-lead">Раздел устанавливается прямо из браузера без магазинов приложений. После первого открытия калькуляторы и таблицы работают без интернета.</p>
+
+        <div class="pwa-quick" id="pwa-quick" hidden>
+          <p>Ваш браузер поддерживает быструю установку в один клик.</p>
+          <button class="pwa-btn" id="pwa-prompt-btn" type="button">Установить сейчас</button>
+        </div>
+
+        <div class="pwa-steps">
+          <section class="pwa-step">
+            <h3>Android (Chrome, Edge, Яндекс)</h3>
+            <ol>
+              <li>Откройте меню браузера (три точки <strong>⋮</strong> в правом верхнем углу).</li>
+              <li>Выберите <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>.</li>
+              <li>Подтвердите установку — ярлык появится на рабочем столе телефона.</li>
+            </ol>
+          </section>
+
+          <section class="pwa-step">
+            <h3>iPhone и iPad (Safari)</h3>
+            <ol>
+              <li>Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх внизу экрана).</li>
+              <li>Пролистайте меню вниз и выберите <strong>«На экран «Домой»»</strong>.</li>
+              <li>Нажмите <strong>«Добавить»</strong> в правом верхнем углу.</li>
+            </ol>
+          </section>
+
+          <section class="pwa-step">
+            <h3>Компьютер (Chrome, Edge)</h3>
+            <ol>
+              <li>Нажмите значок установки в правой части адресной строки.</li>
+              <li>Либо откройте меню браузера <strong>⋮</strong> → <strong>«Установить приложение»</strong>.</li>
+            </ol>
+          </section>
+        </div>
+
+        <p class="pwa-modal-note">Занимает меньше 1 МБ, не требует регистрации и обновляется автоматически при появлении сети.</p>
+
+        <div class="pwa-modal-foot">
+          <button class="pwa-btn" id="pwa-modal-done" type="button">Понятно</button>
+        </div>
+      </div>
+    </dialog>
 
   </main>
 

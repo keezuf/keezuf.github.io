@@ -207,6 +207,12 @@ main,
   min-height: 5rem;
 }
 
+.brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -1221,6 +1227,10 @@ html.is-embedded body {
 
   .topbar {
     min-height: 4.25rem;
+  }
+
+  .brand-group {
+    gap: 0.45rem;
   }
 
   .nav {

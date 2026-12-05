@@ -2,7 +2,7 @@
    Не редактируйте этот файл вручную — изменения перезапишет сборка. */
 
 const CACHE_PREFIX = "keezuf-metalworking-";
-const CACHE_NAME = "keezuf-metalworking-d7c5a2f0";
+const CACHE_NAME = "keezuf-metalworking-31c564b5";
 const PRECACHE = [
   "./cone/",
   "./drilling/",
@@ -25,6 +25,8 @@ const PRECACHE = [
   "../../assets/apps/speed/data/tool_speed.csv",
   "../../assets/css/apps.css",
   "../../assets/css/base.css",
+  "../../assets/css/holiday.css",
+  "../../assets/css/pwa-install.css",
   "../../assets/img/favicon.svg",
   "../../assets/img/metalworking-192.png",
   "../../assets/img/metalworking-512.png",
@@ -33,6 +35,7 @@ const PRECACHE = [
   "../../assets/js/app-ui.js",
   "../../assets/js/embed.js",
   "../../assets/js/number-input.js",
+  "../../assets/js/pwa-install.js",
   "../../assets/js/site.js",
   "../../assets/js/workshop.js"
 ];
