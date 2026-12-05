@@ -21,7 +21,7 @@
 
   /* --- Ввод --- */
 
-  const baseReadNumber = window.Keezuf.readNumber;
+  const { readNumber: baseReadNumber, setHint: applyMessage, syncShare } = window.Keezuf;
 
   function readNumber(input, allowZero = false) {
     const parsed = baseReadNumber(input, allowZero);
@@ -64,24 +64,6 @@
       return { empty: true };
     }
     return (readers[key] || readNumber)(input);
-  }
-
-  function hintOf(input) {
-    const id = input.getAttribute("aria-describedby");
-    return id ? byId(id) : null;
-  }
-
-  function applyMessage(input, message) {
-    const hint = hintOf(input);
-    if (hint) {
-      hint.textContent = message;
-      hint.hidden = !message;
-    }
-    if (message) {
-      input.setAttribute("aria-invalid", "true");
-    } else {
-      input.removeAttribute("aria-invalid");
-    }
   }
 
   function messageFor(key, message) {
@@ -765,11 +747,7 @@
 
   shareInputs.forEach((input) => {
     input.addEventListener("input", () => {
-      shareInputs
-        .filter((peer) => peer !== input && peer.dataset.share === input.dataset.share)
-        .forEach((peer) => {
-          peer.value = input.value;
-        });
+      syncShare(input);
       updateAll();
     });
   });

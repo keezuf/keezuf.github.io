@@ -26,13 +26,13 @@
     },
   };
 
-  const displayFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
+  const { readNumber, formatNumber, setHint, radioValue } = window.Keezuf;
+  const displayFormat = { format: (value) => formatNumber(value, 1) };
   const inputFormat = new Intl.NumberFormat("ru-RU", {
     maximumFractionDigits: 1,
     useGrouping: false,
   });
 
-  const readNumber = window.Keezuf.readNumber;
   const byId = (id) => document.getElementById(id);
 
   /* --- Карточка 1: обороты и скорость резания --- */
@@ -44,11 +44,8 @@
   const calcAlert = byId("calc-alert");
 
   const speedInput = byId("input-speed");
-  const speedHint = byId("hint-input-speed");
   const rpmInput = byId("input-rpm");
-  const rpmHint = byId("hint-input-rpm");
   const diameterInput = byId("input-diameter");
-  const diameterHint = byId("hint-input-diameter");
 
   const modeRadios = Array.from(document.querySelectorAll('input[name="calc-mode"]'));
   const rpmModeRadio = document.querySelector('input[name="calc-mode"][value="rpm"]');
@@ -58,10 +55,7 @@
     modeFields.set(field.dataset.modeField, field);
   });
 
-  function currentMode() {
-    const checked = modeRadios.find((radio) => radio.checked);
-    return checked ? checked.value : "rpm";
-  }
+  const currentMode = () => radioValue("calc-mode") || "rpm";
 
   /* Какой режим сейчас на экране: нужно, чтобы при переключении перенести
      посчитанное значение в поле нового режима. */
@@ -84,29 +78,18 @@
   }
 
   /* Подсказка ошибки висит под полем; пустое поле ошибкой не считается. */
-  function checkField(input, hint) {
+  function checkField(input) {
     const parsed = readNumber(input);
-    const invalid = Boolean(parsed.invalid);
-
-    hint.textContent = invalid ? TEXT.invalid : "";
-    hint.hidden = !invalid;
-
-    if (invalid) {
-      input.setAttribute("aria-invalid", "true");
-    } else {
-      input.removeAttribute("aria-invalid");
-    }
-
+    setHint(input, parsed.invalid ? TEXT.invalid : "");
     return parsed;
   }
 
   function updateCalculator() {
     const mode = currentMode();
     const activeInput = mode === "rpm" ? speedInput : rpmInput;
-    const activeHint = mode === "rpm" ? speedHint : rpmHint;
 
-    const first = checkField(activeInput, activeHint);
-    const diameter = checkField(diameterInput, diameterHint);
+    const first = checkField(activeInput);
+    const diameter = checkField(diameterInput);
     const hasInputs = !first.empty && !first.invalid && !diameter.empty && !diameter.invalid;
 
     let value = Number.NaN;

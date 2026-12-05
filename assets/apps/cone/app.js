@@ -7,17 +7,7 @@
   const DMS_MESSAGE = "Минуты и секунды — целые от 0 до 59";
   const ALERT_MESSAGE = "Конус с такими данными не получается: второй диаметр выходит за ноль. Уменьшите угол или длину.";
 
-  const formatters = new Map();
-
-  function formatNumber(value, digits) {
-    if (!formatters.has(digits)) {
-      formatters.set(
-        digits,
-        new Intl.NumberFormat("ru-RU", { maximumFractionDigits: digits })
-      );
-    }
-    return formatters.get(digits).format(value);
-  }
+  const { readNumber, formatNumber, radioValue } = window.Keezuf;
 
   /* Градусы в привычную запись градусы-минуты-секунды. */
   function formatDms(value) {
@@ -31,15 +21,6 @@
   const byId = (id) => document.getElementById(id);
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const round = (value) => Math.round(value * 10) / 10;
-
-  function radioValue(name) {
-    const checked = document.querySelector('input[name="' + name + '"]:checked');
-    return checked ? checked.value : "";
-  }
-
-  /* Числа вводят с запятой и пробелами между разрядами — принимаем оба варианта.
-     Незаконченный ввод («12,») не считается ошибкой, пока не появилась цифра после разделителя. */
-  const readNumber = window.Keezuf.readNumber;
 
   function showHint(hint, message, inputs = []) {
     hint.textContent = message;

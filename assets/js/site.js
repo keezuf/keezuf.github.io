@@ -3,6 +3,22 @@
    и подгоняет высоту встроенных страниц (например, блока новостей). */
 
 (() => {
+  /* Регистрация Service Worker для офлайн-работы PWA.
+     На локальном сервере (127.0.0.1 / localhost) не включается, чтобы не мешать
+     проверке правок; для принудительной проверки локально — ?sw=1. */
+  if ("serviceWorker" in navigator) {
+    const host = location.hostname;
+    const isLocal = host === "127.0.0.1" || host === "localhost" || location.protocol === "file:";
+    const forceLocal = new URLSearchParams(location.search).get("sw") === "1";
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if ((!isLocal || forceLocal) && manifestLink) {
+      window.addEventListener("load", () => {
+        const swUrl = new URL("sw.js", manifestLink.href);
+        navigator.serviceWorker.register(swUrl.href).catch(() => {});
+      });
+    }
+  }
+
   const year = document.getElementById("year");
   if (year) {
     const current = String(new Date().getFullYear());

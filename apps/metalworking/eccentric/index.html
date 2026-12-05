@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Точение эксцентрика — Металлообработка</title>
+  <meta name="description" content="Расчёт толщины подкладки под один или два кулачка трёхкулачкового патрона с учётом ширины кулачка, обратный расчёт эксцентриситета, контроль биения по ИЧ и подбор из имеющихся подкладок.">
+  <link rel="canonical" href="https://keezuf.github.io/apps/metalworking/eccentric/">
+  <link rel="icon" href="../../../assets/img/favicon.svg?v=46401002" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../assets/css/base.css?v=f05b623f">
+  <link rel="stylesheet" href="../../../assets/css/apps.css?v=b8cd9768">
+  <link rel="stylesheet" href="../../../assets/apps/eccentric/app.css?v=028dfd75">
+  <script src="../../../assets/js/embed.js?v=e83da2f3" defer></script>
+</head>
+<body class="app-page">
+  <main class="app-shell">
+    <h1 class="visually-hidden">Точение эксцентрика в трёхкулачковом патроне: расчёт подкладки, контроль по ИЧ и подбор пластин</h1>
+    <p class="app-lead">Расчёт подкладки под кулачок трёхкулачкового самоцентрирующего патрона, контроль смещения по ИЧ и подбор из имеющихся пластин. Размеры в миллиметрах.</p>
+
+    <div class="ecc-grid">
+      <section class="calc-card" aria-labelledby="shim-title">
+        <h2 class="calc-title" id="shim-title">Толщина подкладки</h2>
+        <p class="calc-note">Толщина подкладки для смещения оси заготовки на заданный эксцентриситет и контрольные размеры по ИЧ.</p>
+
+        <div class="calc-fields">
+          <fieldset class="seg">
+            <legend class="seg-legend">Способ установки</legend>
+            <div class="seg-track">
+              <label class="seg-option">
+                <input type="radio" name="shim-jaws" value="1" checked>
+                <span>под 1 кулачок</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="shim-jaws" value="2">
+                <span>под 2 кулачка</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="shim-d">Диаметр зажимаемой поверхности D, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="shim-d" data-share="d" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="40" value="40" aria-describedby="hint-shim-d">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-shim-d" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="shim-e">Эксцентриситет e (смещение осей), мм</label>
+            <div class="field-box">
+              <input class="field-input" id="shim-e" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="2" value="2" aria-describedby="hint-shim-e">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-shim-e" hidden></p>
+          </div>
+
+          <div class="ecc-row">
+            <div class="field">
+              <label class="field-label" for="shim-b">Ширина кулачка b, мм</label>
+              <div class="field-box">
+                <input class="field-input" id="shim-b" data-share="b" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="если есть" aria-describedby="hint-shim-b">
+                <span class="field-unit" aria-hidden="true">мм</span>
+              </div>
+              <p class="field-hint" id="hint-shim-b" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="shim-tol">Допуск на e, ± мм</label>
+              <div class="field-box">
+                <input class="field-input" id="shim-tol" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="если есть" aria-describedby="hint-shim-tol">
+                <span class="field-unit" aria-hidden="true">± мм</span>
+              </div>
+              <p class="field-hint" id="hint-shim-tol" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="shim-ed">Диаметр эксцентрика d (для контроля уступа), мм</label>
+            <div class="field-box">
+              <input class="field-input" id="shim-ed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="если нужен уступ" value="20" aria-describedby="hint-shim-ed">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-shim-ed" hidden></p>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <p class="calc-result-label" data-out="shim-label">Толщина подкладки (под 1 кулачок)</p>
+          <output class="calc-value" for="shim-d shim-e shim-b" aria-live="polite">
+            <span class="calc-number value-accent" data-out="shim-h">—</span>
+            <span class="calc-unit">мм</span>
+          </output>
+          <p class="calc-alert" role="alert" data-alert="shim" hidden></p>
+          <p class="ecc-warn" data-warn="shim" hidden></p>
+
+          <dl class="calc-extra">
+            <div>
+              <dt>Приближённо (1,5 · e)</dt>
+              <dd data-out="shim-approx">—</dd>
+            </div>
+            <div>
+              <dt>Поправка к 1,5 · e</dt>
+              <dd data-out="shim-corr">—</dd>
+            </div>
+            <div>
+              <dt>Отношение e / D</dt>
+              <dd data-out="shim-ratio">—</dd>
+            </div>
+          </dl>
+
+          <div class="ecc-check">
+            <p class="calc-result-label">Контроль по ИЧ</p>
+            <dl class="calc-extra">
+              <div>
+                <dt>Полное биение (размах ИЧ, 2·e)</dt>
+                <dd class="value-mint" data-out="check-tir">—</dd>
+              </div>
+              <div data-row="check-tir-tol" hidden>
+                <dt>Биение по ИЧ в допуске</dt>
+                <dd class="value-mint" data-out="check-tir-tol">—</dd>
+              </div>
+              <div>
+                <dt>Смещение ØD от оси (мин / макс)</dt>
+                <dd data-out="check-rad">—</dd>
+              </div>
+              <div data-row="check-step">
+                <dt>Уступ между ØD и Ød (мин / макс)</dt>
+                <dd data-out="check-step">—</dd>
+              </div>
+            </dl>
+            <p class="ecc-warn" data-warn="check" hidden></p>
+          </div>
+
+          <p class="calc-formula" data-out="shim-formula">h = 1,5·e − (D − √(D² − 3·e²)) / 2</p>
+        </div>
+
+        <figure class="ecc-figure">
+          <svg class="ecc-fig" viewBox="0 0 340 264" role="img" id="fig-chuck" aria-label="Схема установки подкладки в трёхкулачковом патроне">
+            <!-- Общий контур патрона и оси шпинделя O -->
+            <circle class="ecc-chuck-ring" cx="162" cy="132" r="106"></circle>
+            <line class="f-axis" x1="48" y1="132" x2="294" y2="132"></line>
+            <line class="f-axis" x1="162" y1="32" x2="162" y2="226"></line>
+
+            <!-- Режим: под 1 кулачок (заготовка смещена влево) -->
+            <g data-mode="1">
+              <circle class="f-part" cx="148" cy="132" r="54"></circle>
+              <circle class="ecc-turned" cx="162" cy="132" r="22"></circle>
+              <line class="f-axis" x1="148" y1="70" x2="148" y2="226"></line>
+              <circle class="f-center" cx="162" cy="132" r="2.2"></circle>
+              <circle class="f-center" cx="148" cy="132" r="2.2"></circle>
+
+              <!-- 3 кулачка под 120° и подкладка под правым кулачком -->
+              <rect class="ecc-shim" x="202" y="112" width="21" height="40" rx="1.5"></rect>
+              <rect class="ecc-jaw" x="223" y="114" width="44" height="36" rx="2"></rect>
+              <rect class="ecc-jaw" x="223" y="114" width="44" height="36" rx="2" transform="rotate(-120 162 132)"></rect>
+              <rect class="ecc-jaw" x="223" y="114" width="44" height="36" rx="2" transform="rotate(120 162 132)"></rect>
+
+              <!-- Размер h (толщина подкладки) -->
+              <line class="f-ext f-ext--solid" x1="202" y1="112" x2="202" y2="52"></line>
+              <line class="f-ext f-ext--solid" x1="223" y1="112" x2="223" y2="52"></line>
+              <line class="f-dim f-dim--a" x1="190" y1="58" x2="235" y2="58"></line>
+              <path class="f-arrow f-arrow--a" d="M195 55 L202 58 L195 61"></path>
+              <path class="f-arrow f-arrow--a" d="M230 55 L223 58 L230 61"></path>
+              <text class="f-chord-text f-chord-text--a" id="fig1-h" x="212.5" y="45" text-anchor="middle">h</text>
+
+              <!-- Размер e (смещение осей) -->
+              <line class="f-dim f-dim--b" x1="136" y1="216" x2="174" y2="216"></line>
+              <path class="f-arrow f-arrow--b" d="M141 213 L148 216 L141 219"></path>
+              <path class="f-arrow f-arrow--b" d="M169 213 L162 216 L169 219"></path>
+              <text class="f-chord-text f-chord-text--b" id="fig1-e" x="155" y="236" text-anchor="middle">e</text>
+
+              <!-- Диаметр D -->
+              <path class="ecc-leader" d="M98 112 L70 92 L18 92"></path>
+              <path class="f-arrow f-arrow--muted" d="M91 111 L98 112 L94 106"></path>
+              <text class="ecc-fig-label" id="fig1-d" x="44" y="86" text-anchor="middle">ØD</text>
+
+              <!-- Ширина кулачка b -->
+              <line class="f-ext f-ext--solid" x1="267" y1="114" x2="288" y2="114"></line>
+              <line class="f-ext f-ext--solid" x1="267" y1="150" x2="288" y2="150"></line>
+              <line class="f-dim ecc-dim-muted" x1="282" y1="114" x2="282" y2="150"></line>
+              <path class="f-arrow f-arrow--muted" d="M279 121 L282 114 L285 121"></path>
+              <path class="f-arrow f-arrow--muted" d="M279 143 L282 150 L285 143"></path>
+              <text class="ecc-fig-label" id="fig1-b" x="292" y="136" text-anchor="start">b</text>
+
+              <!-- Подписи осей -->
+              <text class="f-note" x="167" y="42" text-anchor="start">O</text>
+              <text class="f-note" x="143" y="76" text-anchor="end">O′</text>
+            </g>
+
+            <!-- Режим: под 2 кулачка (заготовка смещена вправо) -->
+            <g data-mode="2" hidden>
+              <circle class="f-part" cx="176" cy="132" r="54"></circle>
+              <circle class="ecc-turned" cx="162" cy="132" r="22"></circle>
+              <line class="f-axis" x1="176" y1="70" x2="176" y2="226"></line>
+              <circle class="f-center" cx="162" cy="132" r="2.2"></circle>
+              <circle class="f-center" cx="176" cy="132" r="2.2"></circle>
+
+              <!-- 3 кулачка под 120° и 2 подкладки под левыми кулачками -->
+              <rect class="ecc-jaw" x="230" y="114" width="44" height="36" rx="2"></rect>
+              <rect class="ecc-shim" x="209" y="112" width="21" height="40" rx="1.5" transform="rotate(-120 162 132)"></rect>
+              <rect class="ecc-jaw" x="230" y="114" width="44" height="36" rx="2" transform="rotate(-120 162 132)"></rect>
+              <rect class="ecc-shim" x="209" y="112" width="21" height="40" rx="1.5" transform="rotate(120 162 132)"></rect>
+              <rect class="ecc-jaw" x="230" y="114" width="44" height="36" rx="2" transform="rotate(120 162 132)"></rect>
+
+              <!-- Выноска на подкладку h (×2) -->
+              <path class="ecc-leader ecc-leader--a" d="M126 74 L92 42 L18 42"></path>
+              <path class="f-arrow f-arrow--a" d="M119 72 L126 74 L123 67"></path>
+              <text class="f-chord-text f-chord-text--a" id="fig2-h" x="55" y="34" text-anchor="middle">h × 2</text>
+
+              <!-- Размер e (смещение осей) -->
+              <line class="f-dim f-dim--b" x1="150" y1="216" x2="188" y2="216"></line>
+              <path class="f-arrow f-arrow--b" d="M155 213 L162 216 L155 219"></path>
+              <path class="f-arrow f-arrow--b" d="M183 213 L176 216 L183 219"></path>
+              <text class="f-chord-text f-chord-text--b" id="fig2-e" x="169" y="236" text-anchor="middle">e</text>
+
+              <!-- Диаметр D -->
+              <path class="ecc-leader" d="M214 94 L244 68 L314 68"></path>
+              <path class="f-arrow f-arrow--muted" d="M217 87 L214 94 L221 92"></path>
+              <text class="ecc-fig-label" id="fig2-d" x="279" y="62" text-anchor="middle">ØD</text>
+
+              <!-- Ширина кулачка b -->
+              <line class="f-ext f-ext--solid" x1="274" y1="114" x2="294" y2="114"></line>
+              <line class="f-ext f-ext--solid" x1="274" y1="150" x2="294" y2="150"></line>
+              <line class="f-dim ecc-dim-muted" x1="288" y1="114" x2="288" y2="150"></line>
+              <path class="f-arrow f-arrow--muted" d="M285 121 L288 114 L291 121"></path>
+              <path class="f-arrow f-arrow--muted" d="M285 143 L288 150 L291 143"></path>
+              <text class="ecc-fig-label" id="fig2-b" x="298" y="136" text-anchor="start">b</text>
+
+              <!-- Подписи осей -->
+              <text class="f-note" x="157" y="42" text-anchor="end">O</text>
+              <text class="f-note" x="181" y="76" text-anchor="start">O′</text>
+            </g>
+          </svg>
+          <figcaption class="ecc-caption" data-out="fig-chuck-caption">O — ось патрона (ось эксцентрика Ød), O′ — ось заготовки ØD. Подкладка h выделена цветом.</figcaption>
+        </figure>
+      </section>
+
+      <section class="calc-card" aria-labelledby="rev-title">
+        <h2 class="calc-title" id="rev-title">Эксцентриситет по подкладке</h2>
+        <p class="calc-note">Обратный расчёт: какое смещение осей получится, если поставить готовую пластину или пруток известной толщины.</p>
+
+        <div class="calc-fields">
+          <fieldset class="seg">
+            <legend class="seg-legend">Способ установки</legend>
+            <div class="seg-track">
+              <label class="seg-option">
+                <input type="radio" name="rev-jaws" value="1" checked>
+                <span>под 1 кулачок</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="rev-jaws" value="2">
+                <span>под 2 кулачка</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="rev-d">Диаметр зажимаемой поверхности D, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="rev-d" data-share="d" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="40" value="40" aria-describedby="hint-rev-d">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-rev-d" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="rev-h">Толщина имеющейся подкладки h, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="rev-h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="3" value="3" aria-describedby="hint-rev-h">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-rev-h" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="rev-b">Ширина кулачка b, мм</label>
+            <div class="field-box">
+              <input class="field-input" id="rev-b" data-share="b" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="не учитывать" aria-describedby="hint-rev-b">
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-rev-b" hidden></p>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <p class="calc-result-label">Получаемый эксцентриситет e</p>
+          <output class="calc-value" for="rev-d rev-h rev-b" aria-live="polite">
+            <span class="calc-number value-accent" data-out="rev-e">—</span>
+            <span class="calc-unit">мм</span>
+          </output>
+          <p class="calc-alert" role="alert" data-alert="rev" hidden></p>
+          <p class="ecc-warn" data-warn="rev" hidden></p>
+
+          <dl class="calc-extra">
+            <div>
+              <dt>Полное биение по ИЧ (2·e)</dt>
+              <dd class="value-mint" data-out="rev-tir">—</dd>
+            </div>
+            <div>
+              <dt>Смещение ØD от оси (мин / макс)</dt>
+              <dd data-out="rev-rad">—</dd>
+            </div>
+            <div>
+              <dt>Приближённо (h / 1,5)</dt>
+              <dd data-out="rev-approx">—</dd>
+            </div>
+            <div>
+              <dt>Отношение e / D</dt>
+              <dd data-out="rev-ratio">—</dd>
+            </div>
+          </dl>
+
+          <p class="calc-formula" data-out="rev-formula">Точное решение по D и h (приближённо e ≈ h / 1,5)</p>
+        </div>
+
+        <figure class="ecc-figure">
+          <svg class="ecc-fig" viewBox="0 0 340 236" role="img" id="fig-check" aria-label="Схема контроля эксцентрика по индикатору часового типа">
+            <!-- Заготовка ØD и эксцентрик Ød -->
+            <circle class="f-part" cx="152" cy="126" r="64"></circle>
+            <circle class="ecc-turned ecc-turned--solid" cx="174" cy="126" r="24"></circle>
+
+            <!-- Оси O (шпиндель / эксцентрик) и O' (заготовка) -->
+            <line class="f-axis" x1="72" y1="126" x2="246" y2="126"></line>
+            <line class="f-axis" x1="174" y1="30" x2="174" y2="206"></line>
+            <line class="f-axis" x1="152" y1="54" x2="152" y2="206"></line>
+            <circle class="f-center" cx="174" cy="126" r="2.2"></circle>
+            <circle class="f-center" cx="152" cy="126" r="2.2"></circle>
+
+            <!-- Верхние размеры: R_макс и R_мин от оси вращения O -->
+            <line class="f-ext f-ext--solid" x1="88" y1="126" x2="88" y2="34"></line>
+            <line class="f-ext f-ext--solid" x1="216" y1="126" x2="216" y2="34"></line>
+
+            <line class="f-dim ecc-dim-muted" x1="88" y1="42" x2="174" y2="42"></line>
+            <path class="f-arrow f-arrow--muted" d="M95 39 L88 42 L95 45"></path>
+            <path class="f-arrow f-arrow--muted" d="M167 39 L174 42 L167 45"></path>
+            <text class="ecc-fig-label" id="fig-rmax" x="166" y="31" text-anchor="end">Rмакс</text>
+
+            <line class="f-dim ecc-dim-muted" x1="174" y1="42" x2="216" y2="42"></line>
+            <path class="f-arrow f-arrow--muted" d="M181 39 L174 42 L181 45"></path>
+            <path class="f-arrow f-arrow--muted" d="M209 39 L216 42 L209 45"></path>
+            <text class="ecc-fig-label" id="fig-rmin" x="180" y="31" text-anchor="start">Rмин</text>
+
+            <!-- Нижний размер: эксцентриситет e (акцент) -->
+            <line class="f-dim f-dim--a" x1="140" y1="198" x2="186" y2="198"></line>
+            <path class="f-arrow f-arrow--a" d="M145 195 L152 198 L145 201"></path>
+            <path class="f-arrow f-arrow--a" d="M181 195 L174 198 L181 201"></path>
+            <text class="f-chord-text f-chord-text--a" id="fig-rev-e" x="163" y="218" text-anchor="middle">e</text>
+
+            <!-- Индикатор ИЧ справа: касание поверхности ØD -->
+            <line class="f-dim f-dim--b" x1="216" y1="126" x2="262" y2="126"></line>
+            <path class="f-arrow f-arrow--b" d="M223 123 L216 126 L223 129"></path>
+            <circle class="ecc-dial" cx="282" cy="126" r="20"></circle>
+            <line class="ecc-dial-hand" x1="282" y1="126" x2="293" y2="115"></line>
+            <circle class="f-center" cx="282" cy="126" r="2"></circle>
+            <text class="f-note" x="282" y="158" text-anchor="middle">ИЧ</text>
+            <text class="f-chord-text f-chord-text--b" id="fig-rev-tir" x="282" y="96" text-anchor="middle">2·e</text>
+
+            <!-- Подписи осей -->
+            <text class="f-note" x="179" y="64" text-anchor="start">O</text>
+            <text class="f-note" x="147" y="64" text-anchor="end">O′</text>
+          </svg>
+          <figcaption class="ecc-caption">При повороте шпинделя на оборот стрелка ИЧ на ØD проходит 2·e = Rмакс − Rмин.</figcaption>
+        </figure>
+      </section>
+
+      <section class="calc-card calc-card--wide" aria-labelledby="pick-title">
+        <h2 class="calc-title" id="pick-title">Подбор из имеющихся подкладок</h2>
+        <p class="calc-note">Введите толщины пластин, щупов или прутков, которые есть под рукой. Калькулятор сравнит установку под 1 и под 2 кулачка и подберёт ближайший набор под целевое смещение из первой карточки.</p>
+        <p class="ecc-shared" data-shared="pick">—</p>
+
+        <div class="ecc-pick-controls">
+          <div class="field ecc-pick-field">
+            <label class="field-label" for="pick-list">Имеющиеся толщины подкладок, мм</label>
+            <div class="field-box">
+              <textarea class="field-input ecc-textarea" id="pick-list" rows="2" autocomplete="off" spellcheck="false" placeholder="0,1; 0,2; 0,5; 1; 1,5; 2; 3" aria-describedby="hint-pick-list">0,1; 0,2; 0,5; 1; 1,5; 2; 3</textarea>
+              <span class="field-unit" aria-hidden="true">мм</span>
+            </div>
+            <p class="field-hint" id="hint-pick-list" hidden></p>
+            <p class="ecc-note">Через пробел, точку с запятой или с новой строки (запятая в дроби поддерживается). Повторите число, если одинаковых пластин несколько.</p>
+          </div>
+
+          <div class="ecc-pick-options">
+            <fieldset class="seg">
+              <legend class="seg-legend">Наличие пластин</legend>
+              <div class="seg-track">
+                <label class="seg-option">
+                  <input type="radio" name="pick-stock" value="single" checked>
+                  <span>по 1 шт</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="pick-stock" value="multi">
+                  <span>с запасом (парные)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="seg">
+              <legend class="seg-legend">Максимум пластин под кулачок</legend>
+              <div class="seg-track">
+                <label class="seg-option">
+                  <input type="radio" name="pick-max" value="1">
+                  <span>1</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="pick-max" value="2">
+                  <span>до 2</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="pick-max" value="3" checked>
+                  <span>до 3</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <p class="calc-result-label">Рекомендуемый вариант</p>
+          <div class="ecc-best-head">
+            <output class="calc-value" for="pick-list shim-d shim-e shim-b" aria-live="polite">
+              <span class="calc-number value-accent" data-out="pick-best-main">—</span>
+            </output>
+            <span class="ecc-badge" data-out="pick-badge" hidden></span>
+          </div>
+          <p class="ecc-combo" data-out="pick-best-combo">—</p>
+          <p class="calc-alert" role="alert" data-alert="pick" hidden></p>
+
+          <div class="ecc-compare" data-compare>
+            <article class="ecc-option" data-option="1">
+              <h3 class="ecc-option-title">Под 1 кулачок</h3>
+              <dl class="calc-extra">
+                <div>
+                  <dt>Набор подкладок</dt>
+                  <dd data-out="pick-1-combo">—</dd>
+                </div>
+                <div>
+                  <dt>Толщина пакета h</dt>
+                  <dd data-out="pick-1-h">—</dd>
+                </div>
+                <div>
+                  <dt>Фактический эксцентриситет e</dt>
+                  <dd class="value-accent" data-out="pick-1-e">—</dd>
+                </div>
+                <div>
+                  <dt>Отклонение от цели Δe</dt>
+                  <dd data-out="pick-1-diff">—</dd>
+                </div>
+                <div>
+                  <dt>Ожидаемое биение по ИЧ</dt>
+                  <dd class="value-mint" data-out="pick-1-tir">—</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="ecc-option" data-option="2">
+              <h3 class="ecc-option-title">Под 2 кулачка</h3>
+              <dl class="calc-extra">
+                <div>
+                  <dt>Набор подкладок</dt>
+                  <dd data-out="pick-2-combo">—</dd>
+                </div>
+                <div>
+                  <dt>Толщина пакета h (на кулачок)</dt>
+                  <dd data-out="pick-2-h">—</dd>
+                </div>
+                <div>
+                  <dt>Фактический эксцентриситет e</dt>
+                  <dd class="value-accent" data-out="pick-2-e">—</dd>
+                </div>
+                <div>
+                  <dt>Отклонение от цели Δe</dt>
+                  <dd data-out="pick-2-diff">—</dd>
+                </div>
+                <div>
+                  <dt>Ожидаемое биение по ИЧ</dt>
+                  <dd class="value-mint" data-out="pick-2-tir">—</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="calc-foot">При пустом поле ширины кулачка b расчёт ведётся для узкого контакта (круглая прокладка или узкая пластина). Если задана ширина кулачка b, учитывается опора плоской подкладки на кромки стандартных расточенных кулачков (формула М. Клотца и её аналог для двух кулачков). Метод надёжен при небольших смещениях (обычно e ≤ 0,1·D). Из-за люфтов спирали, износа кулачков и упругих деформаций окончательную установку всегда проверяют индикатором часового типа (ИЧ/ИРБ) по полному биению 2·e. Значения округляются до тысячных.</p>
+  </main>
+
+  <script src="../../../assets/js/number-input.js?v=25d05194" defer></script>
+  <script src="../../../assets/js/app-ui.js?v=c93e3b4f" defer></script>
+  <script src="../../../assets/apps/eccentric/app.js?v=f71ca298" defer></script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c6d6e0b0d92b46e0b3321fcfb130423d"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
+

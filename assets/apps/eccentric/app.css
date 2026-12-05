@@ -1,0 +1,256 @@
+/* Точение эксцентрика: расчёт толщины подкладки, обратный расчёт, контроль по ИЧ
+   и подбор из имеющихся подкладок.
+   Общие блоки (карточка, поля, результат, переключатели seg) и чертёжные классы (f-*) —
+   в assets/css/apps.css; здесь только своё: сетка, схемы и карточка подбора. */
+
+.ecc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 760px) {
+  .ecc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ecc-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.7rem;
+}
+
+/* Предупреждения (не блокируют расчёт, но требуют внимания у станка). */
+.ecc-warn {
+  margin-top: 0.45rem;
+  color: #f0c97d;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.ecc-note {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.ecc-shared {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Подблок контроля по индикатору ИЧ внутри карточки расчёта. */
+.ecc-check {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+/* --- Схемы ----------------------------------------------------------------- */
+
+.ecc-figure {
+  margin: 0;
+}
+
+.ecc-fig {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.ecc-caption {
+  margin-top: 0.4rem;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.ecc-chuck-ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.ecc-jaw {
+  fill: rgba(154, 164, 184, 0.12);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.ecc-shim {
+  fill: rgba(143, 176, 255, 0.24);
+  stroke: var(--accent);
+  stroke-width: 1.3;
+}
+
+.ecc-turned {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.ecc-turned--solid {
+  fill: rgba(127, 222, 212, 0.06);
+  stroke: var(--text-muted);
+  stroke-width: 1.1;
+  stroke-dasharray: none;
+}
+
+.ecc-dim-muted {
+  stroke: var(--text-muted);
+}
+
+.ecc-leader {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 0.9;
+}
+
+.ecc-leader--a {
+  stroke: var(--accent);
+}
+
+.ecc-fig-label {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ecc-dial {
+  fill: rgba(18, 23, 34, 0.85);
+  stroke: var(--mint);
+  stroke-width: 1.2;
+}
+
+.ecc-dial-hand {
+  stroke: var(--mint);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* --- Карточка подбора подкладок -------------------------------------------- */
+
+.ecc-pick-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 0.85rem 1.15rem;
+  align-items: start;
+}
+
+.ecc-pick-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ecc-pick-field .field-box {
+  align-items: flex-start;
+}
+
+.ecc-pick-field .field-unit {
+  padding-top: 0.62rem;
+}
+
+.ecc-textarea {
+  min-height: 3.1rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.ecc-best-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.ecc-best-head .calc-value {
+  margin-top: 0.35rem;
+}
+
+.ecc-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.3;
+}
+
+.ecc-badge--ok {
+  border-color: rgba(127, 222, 212, 0.45);
+  background: rgba(127, 222, 212, 0.12);
+  color: var(--mint);
+}
+
+.ecc-badge--out {
+  border-color: rgba(255, 176, 176, 0.45);
+  background: rgba(255, 176, 176, 0.12);
+  color: #ffb0b0;
+}
+
+.ecc-combo {
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ecc-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.ecc-option {
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(8, 11, 17, 0.42);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ecc-option.is-best {
+  border-color: rgba(143, 176, 255, 0.55);
+  background: rgba(143, 176, 255, 0.08);
+}
+
+.ecc-option-title {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ecc-option .calc-extra {
+  margin-top: 0.5rem;
+}
+
+.ecc-option .calc-extra dd {
+  white-space: normal;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .ecc-pick-controls {
+    grid-template-columns: 1fr;
+  }
+}

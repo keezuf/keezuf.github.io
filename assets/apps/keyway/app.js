@@ -15,7 +15,7 @@
   const LENGTH_TOL = "С таким допуском длина паза становится не больше диаметра фрезы.";
   const NO_CENTER = "Диаметры вала и фрезы — в карточке «Центр вала».";
 
-  const format = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 3 });
+  const { readNumber, readSigned, formatNumber, setHint, setMessage } = window.Keezuf;
 
   const byId = (id) => document.getElementById(id);
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -25,7 +25,7 @@
   const figureOf = (key) => document.querySelector('[data-figure="' + key + '"]');
   const sharedOf = (key) => document.querySelector('[data-shared="' + key + '"]');
 
-  const num = (value) => format.format(value);
+  const num = (value) => formatNumber(value, 3);
   const ok = (parsed) => !parsed.empty && !parsed.invalid;
   const rangeText = (from, to) => {
     const first = num(from);
@@ -33,24 +33,7 @@
     return first === last ? first : first + " … " + last;
   };
 
-  const readNumber = window.Keezuf.readNumber;
-  const readSigned = window.Keezuf.readSigned;
-
   /* --- Поля и подсказки ------------------------------------------------------ */
-
-  function setHint(input, message) {
-    const hintId = input.getAttribute("aria-describedby");
-    const hint = hintId ? byId(hintId) : null;
-    if (hint) {
-      hint.textContent = message;
-      hint.hidden = !message;
-    }
-    if (message) {
-      input.setAttribute("aria-invalid", "true");
-    } else {
-      input.removeAttribute("aria-invalid");
-    }
-  }
 
   function setText(key, value) {
     const node = out(key);
@@ -59,14 +42,7 @@
     }
   }
 
-  function setAlert(key, message) {
-    const node = alertOf(key);
-    if (!node) {
-      return;
-    }
-    node.textContent = message;
-    node.hidden = !message;
-  }
+  const setAlert = (key, message) => setMessage(alertOf(key), message);
 
   /* Отклонение без знака нельзя понять однозначно: −0,7 и +0,7 — разные допуски. */
   function signProblem(input, parsed) {

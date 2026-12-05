@@ -1,0 +1,93 @@
+/* Service Worker для офлайн-работы PWA (генерируется tools/build_site.py).
+   Не редактируйте этот файл вручную — изменения перезапишет сборка. */
+
+const CACHE_NAME = "keezuf-ecc718e3";
+const PRECACHE = [
+  "./404.html",
+  "./apps/metalworking/cone/",
+  "./apps/metalworking/drilling/",
+  "./apps/metalworking/eccentric/",
+  "./apps/metalworking/",
+  "./apps/metalworking/keyway/",
+  "./apps/metalworking/speed/",
+  "./credits.html",
+  "./",
+  "./license.html",
+  "./news/",
+  "./privacy.html",
+  "./manifest.webmanifest",
+  "./assets/apps/cone/app.css",
+  "./assets/apps/cone/app.js",
+  "./assets/apps/drilling/app.css",
+  "./assets/apps/drilling/app.js",
+  "./assets/apps/eccentric/app.css",
+  "./assets/apps/eccentric/app.js",
+  "./assets/apps/keyway/app.css",
+  "./assets/apps/keyway/app.js",
+  "./assets/apps/speed/app.css",
+  "./assets/apps/speed/app.js",
+  "./assets/apps/speed/data/material_ratio.csv",
+  "./assets/apps/speed/data/tool_speed.csv",
+  "./assets/css/apps.css",
+  "./assets/css/base.css",
+  "./assets/img/apple-touch-icon.png",
+  "./assets/img/favicon.svg",
+  "./assets/img/icon-192.png",
+  "./assets/img/icon-512.png",
+  "./assets/img/icon-maskable-512.png",
+  "./assets/js/app-ui.js",
+  "./assets/js/background.js",
+  "./assets/js/embed.js",
+  "./assets/js/intro.js",
+  "./assets/js/news.js",
+  "./assets/js/number-input.js",
+  "./assets/js/site.js",
+  "./assets/js/workshop.js"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith("keezuf-") && key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") {
+    return;
+  }
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
+      if (cached) {
+        return cached;
+      }
+      return fetch(request).catch(() => {
+        if (request.mode === "navigate") {
+          return caches.match("./");
+        }
+        return new Response("", { status: 503, statusText: "Offline" });
+      });
+    })
+  );
+});
