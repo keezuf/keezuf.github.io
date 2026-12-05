@@ -2,7 +2,7 @@
    Не редактируйте этот файл вручную — изменения перезапишет сборка. */
 
 const CACHE_PREFIX = "keezuf-metalworking-";
-const CACHE_NAME = "keezuf-metalworking-31c564b5";
+const CACHE_NAME = "keezuf-metalworking-5b3cb56c";
 const PRECACHE = [
   "./cone/",
   "./drilling/",

@@ -29,7 +29,7 @@
 .pwa-banner::before {
   content: "";
   position: absolute;
-  inset: -28px -18px;
+  inset: -24px -10px;
   z-index: -1;
   border-radius: 36px;
   background: radial-gradient(
@@ -335,26 +335,53 @@
   }
 
   .nav-install {
-    padding: 0.34rem 0.7rem;
+    padding: 0.34rem 0.68rem;
     font-size: 0.78rem;
   }
 }
 
-@media (max-width: 540px) {
-  html.compact-header.has-install-btn {
-    --header-h: 6.25rem;
+/* На телефонах ≤480px сокращаем подпись до «Установить» и слегка сжимаем
+   отступы: шапка остаётся в одну строку (--header-h не растёт) даже на 360px. */
+@media (max-width: 480px) {
+  .nav-install-extra {
+    display: none;
+  }
+
+  .nav-install {
+    padding: 0.32rem 0.62rem;
+    gap: 0.35rem;
+    font-size: 0.78rem;
   }
 
   html.compact-header.has-install-btn .topbar {
-    flex-wrap: wrap;
-    gap: 0.55rem 1rem;
-    padding: 0.8rem 0;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  html.compact-header.has-install-btn .brand {
+    gap: 0.45rem;
+    font-size: 0.94rem;
+  }
+
+  html.compact-header.has-install-btn .brand-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+  }
+
+  html.compact-header.has-install-btn .brand-group {
+    gap: 0.35rem;
+  }
+
+  html.compact-header.has-install-btn .holiday-tree {
+    width: 19px;
+    height: 21px;
   }
 
   html.compact-header.has-install-btn .nav {
-    width: 100%;
-    justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 }
 
